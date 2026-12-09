@@ -86,7 +86,7 @@ function renderCrest(){
   const el=$('#club-crest');if(!el||hubTab!=='squad'||clubSec!=='crest')return;const c=myCrest(crestTeam),q=mySquads[crestTeam];
   if(!CREST_PARTS.ready){el.innerHTML='<p class="note">Loading the crest shapes…</p>';return;}
   const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  const lockTag=card=>card?`<span class="cr-lock" title="${esc(card.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.2" fill="#f6c443" stroke="#6b4a08" stroke-width="1.5"/></svg></span>`:'';
+  const lockTag=card=>card?`<span class="cr-lock" title="${esc(card.title)}">${uiIcon('card-lock')}</span>`:'';
   const tile=(g,k,n,label)=>{const card=crestLocked(g,n),url=crestUrl(Object.assign({},c,{[k]:n}),112);
     return `<button class="cr-t${c[k]===n?' on':''}${card?' locked':''}" type="button" data-k="${k}" data-v="${n}" data-g="${g}" title="${esc(label)}${card?' · needs an Album card':''}" aria-pressed="${c[k]===n}"><img src="${url}" alt=""><small>${esc(label)}</small>${lockTag(card)}</button>`;};
   const row=(g,k,none)=>(none?tile(g,k,0,'None'):'')+CREST_PARTS[g].map(e=>tile(g,k,e.n,e.name)).join('');

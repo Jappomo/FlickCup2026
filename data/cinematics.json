@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "seqs": {
+    "match-intro-fly-in": {
+      "name": "Match intro fly-in",
+      "on": "matchStart",
+      "dur": 6,
+      "skip": true,
+      "bars": true,
+      "keys": [
+        {
+          "t": 0,
+          "pos": [
+            -150,
+            38,
+            95
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "fov": 36,
+          "ease": "smooth"
+        },
+        {
+          "t": 3,
+          "pos": [
+            -20,
+            72,
+            120
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "fov": 40,
+          "ease": "smooth"
+        },
+        {
+          "t": 6,
+          "pos": [
+            0,
+            92,
+            86
+          ],
+          "look": [
+            0,
+            0,
+            0
+          ],
+          "fov": 42,
+          "ease": "smooth"
+        }
+      ],
+      "cues": [
+        {
+          "t": 0.2,
+          "op": "banner",
+          "text": "Kick-off",
+          "sub": ""
+        },
+        {
+          "t": 5.6,
+          "op": "sound",
+          "value": "whistle",
+          "volume": 40
+        }
+      ]
+    }
+  }
+}

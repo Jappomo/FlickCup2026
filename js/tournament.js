@@ -211,7 +211,7 @@ function tourBracketRender(st,set){
   const names=ROUND_NAMES[size]||[];let cols='';
   for(let r=0;r<R-1;r++)cols+=`<div class="bc" style="grid-column:${r+1}">${half(r,0).map(k=>box(r,k)).join('')}</div>`;
   const champ=run&&st.phase==='done'?st.teams[st.champ]:null;
-  cols+=`<div class="bc bfin" style="grid-column:${R}"><p class="h">${names[R-1]||'Final'}</p>${box(R-1,0)}<div class="btro"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8h24v14a12 12 0 0 1-24 0z" fill="currentColor"/><path d="M20 12H10v4a10 10 0 0 0 10 10M44 12h10v4a10 10 0 0 1-10 10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 34h6v8h-6zM22 44h20v6H22z" fill="currentColor"/></svg>${champ?`<b>${koEsc(champ.name)}</b><small>Champions</small>`:''}</div></div>`;
+  cols+=`<div class="bc bfin" style="grid-column:${R}"><p class="h">${names[R-1]||'Final'}</p>${box(R-1,0)}<div class="btro">${uiIcon('cup-final')}${champ?`<b>${koEsc(champ.name)}</b><small>Champions</small>`:''}</div></div>`;
   for(let r=R-2;r>=0;r--)cols+=`<div class="bc" style="grid-column:${2*R-1-r}">${half(r,1).map(k=>box(r,k)).join('')}</div>`;
   const html=`<div class="bgrid" style="grid-template-columns:repeat(${2*R-1},minmax(0,1fr))">${cols}</div><svg class="blines" aria-hidden="true"></svg>`;
   if(br.dataset.h!==html){br.dataset.h=html;br.innerHTML=html;br.dataset.size=size;requestAnimationFrame(()=>tourLines(br,R));}

@@ -29,7 +29,9 @@
       "press": 14,
       "reach": 30,
       "sit": 0.5,
-      "moment": 1
+      "moment": 1,
+      "position": 0.5,
+      "bank": 0.15
     },
     "counter": {
       "name": "Counter",
@@ -41,7 +43,9 @@
       "press": 11,
       "reach": 34,
       "sit": 0.35,
-      "moment": 1
+      "moment": 1,
+      "position": 0.25,
+      "bank": 0.1
     },
     "tiki": {
       "name": "Tiki-Taka",
@@ -53,7 +57,9 @@
       "press": 9,
       "reach": 38,
       "sit": 0.1,
-      "moment": 1
+      "moment": 1,
+      "position": 0.95,
+      "bank": 0.6
     },
     "longball": {
       "name": "Long Ball",
@@ -65,7 +71,9 @@
       "press": 9,
       "reach": 38,
       "sit": 0.15,
-      "moment": 1
+      "moment": 1,
+      "position": 0.1,
+      "bank": 0.05
     },
     "press": {
       "name": "Press",
@@ -77,7 +85,9 @@
       "press": 5,
       "reach": 55,
       "sit": 0,
-      "moment": 1
+      "moment": 1,
+      "position": 0.35,
+      "bank": 0.15
     },
     "wildcard": {
       "name": "Wildcard",
@@ -89,7 +99,9 @@
       "press": 9,
       "reach": 42,
       "sit": 0.2,
-      "moment": 0.6
+      "moment": 0.6,
+      "position": 0.4,
+      "bank": 0.3
     }
   },
   "clubs": [

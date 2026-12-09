@@ -118,18 +118,18 @@ function seLock(type,id){if(!ecoOn())return null;const s=seFor(type,id);if(!s||S
 
 /* ================= icons ================= */
 const SE_SVG={
-  hobby:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f6c443" stroke="#9a6d12" stroke-width="1.6"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#9a6d12" stroke-width="1.2" opacity=".6"/><path d="M9.2 7.5v9M14.8 7.5v9M9.2 12h5.6" stroke="#6b4a08" stroke-width="2" stroke-linecap="round"/></svg>',
-  pack:'<svg viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="2" fill="#2a5ce0" transform="rotate(-8 20 20)"/><rect x="11" y="6" width="22" height="30" rx="2" fill="#f1e4c6"/><path d="M16 14h12M16 19h12M16 24h8" stroke="#0f2240" stroke-width="2"/><circle cx="28" cy="29" r="4" fill="#f2b632"/></svg>',
-  card:'<svg viewBox="0 0 40 40"><rect x="10" y="4" width="20" height="32" rx="2" fill="#f1e4c6" stroke="#f2b632" stroke-width="2"/><circle cx="20" cy="17" r="6" fill="#2f6aa3"/><path d="M14 28h12" stroke="#0f2240" stroke-width="2"/></svg>',
-  ball:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#f1e4c6"/><path d="M14 9l4.5 3.3-1.7 5.2h-5.6l-1.7-5.2z" fill="#0f2240"/></svg>',
-  crest:'<svg viewBox="0 0 54 62"><path d="M27 2 L51 10 L48 40 Q44 54 27 60 Q10 54 6 40 L3 10 Z" fill="#2f6aa3" stroke="#f1e4c6" stroke-width="3"/><path d="M27 18l4 9h9l-7 6 3 9-9-6-9 6 3-9-7-6h9z" fill="#f2b632"/></svg>',
-  pattern:'<svg viewBox="0 0 40 40"><path d="M12 6l-8 6 4 6 4-3v19h16V15l4 3 4-6-8-6h-4a4 4 0 0 1-8 0z" fill="#f1e4c6"/><path d="M16 6v28M24 6v28" stroke="#d94a3a" stroke-width="3"/></svg>',
-  music:'<svg viewBox="0 0 40 40"><path d="M14 30V9l18-4v20" fill="none" stroke="#f1e4c6" stroke-width="3"/><ellipse cx="10" cy="30" rx="5" ry="4" fill="#f2b632"/><ellipse cx="28" cy="26" rx="5" ry="4" fill="#f2b632"/></svg>',
-  star:'<svg viewBox="0 0 40 40"><path d="M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f2b632"/></svg>',
-  cup:'<svg viewBox="0 0 40 40"><path d="M12 6h16v8a8 8 0 0 1-16 0z" fill="#f2b632"/><path d="M12 8H6a6 6 0 0 0 6 8M28 8h6a6 6 0 0 1-6 8" fill="none" stroke="#f2b632" stroke-width="2.4"/><path d="M18 22h4v6h-4z" fill="#d99a1e"/><path d="M12 30h16v4H12z" fill="#f2b632"/></svg>',
-  stad:'<svg viewBox="0 0 40 26"><path d="M2 12v5a18 8 0 0 0 36 0v-5" fill="#0a1729" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="12" rx="18" ry="8" fill="#0a1729" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="12" rx="11" ry="4.6" fill="#2f8f45" stroke="currentColor" stroke-width="1"/><path d="M20 7.4v9.2" stroke="currentColor" stroke-width=".8"/></svg>',
-  check:'<svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>',
-  lock:'<svg viewBox="0 0 10 11"><rect x="1" y="5" width="8" height="6" rx="1" fill="#f2b632"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="#f2b632" stroke-width="1.6"/></svg>'};
+  get hobby(){return uiIcon('hobby');},
+  get pack(){return uiIcon('reward-pack');},
+  get card(){return uiIcon('reward-card');},
+  get ball(){return uiIcon('reward-ball');},
+  get crest(){return uiIcon('reward-crest');},
+  get pattern(){return uiIcon('reward-pattern');},
+  get music(){return uiIcon('reward-music');},
+  get star(){return uiIcon('star');},
+  get cup(){return uiIcon('cup');},
+  get stad(){return uiIcon('stadium');},
+  get check(){return uiIcon('check-white');},
+  get lock(){return uiIcon('lock');}};
 function seIcon(r){if(!r)return SE_SVG.star;const t=r.type;
   if(t==='hobby'||t==='pack'||t==='card')return SE_SVG[t];
   if(t==='ball'){const u=r.id&&typeof thumbs!=='undefined'&&thumbs[r.id];return u?`<img src="${u}" alt="">`:SE_SVG.ball;}

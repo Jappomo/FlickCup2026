@@ -197,7 +197,7 @@ const keepers=[{team:0,x:-K_X,z:0,vz:0,target:0},{team:1,x:K_X,z:0,vz:0,target:0
 function applySquadStats(){for(let t=0;t<2;t++)for(let i=0;i<10;i++){const b=bodies[t*10+i],st=matchSquads[t].cards[i].st;b.st=st.slice();b.mass=Math.max(0.2,sv(b,'pin'));}}
 
 /* ================= match state ================= */
-const S={mode:'local',running:false,paused:false,seq:0,score:[0,0],half:1,halfLen:300,clock:300,phase:'idle',poss:0,active:0,flicks:0,lastFig:-1,lastFigCount:0,ko1:0,kits:[0,1],msg:null,setupLeft:0,setupKind:'',bar:[0,0],armed:'',armedTeam:-1,taker:-1,timeUp:false,ban:null,defN:0,koPend:false,kOut:[0,0],kAt:[-1,-1],possN:0,log:[]};
+const S={mode:'local',running:false,paused:false,seq:0,score:[0,0],half:1,halfLen:300,clock:300,phase:'idle',poss:0,active:0,flicks:0,lastFig:-1,lastFigCount:0,ko1:0,kits:[0,1],msg:null,setupLeft:0,setupKind:'',bar:[0,0],armed:'',armedTeam:-1,taker:-1,timeUp:false,ban:null,defN:0,blkFig:[-1,-1],blkN:[0,0],koPend:false,kOut:[0,0],kAt:[-1,-1],possN:0,posCall:[false,false],log:[]};
 const cpuTeam=1;
 let sel=-1,selPrefer=-1,curlSign=1;
 const N=t=>(matchSquads&&matchSquads[t]&&matchSquads[t].name)||kitOf(t).name;

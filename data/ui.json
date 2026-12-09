@@ -19,9 +19,14 @@
     {
       "sel": "#set-title > h2.mc-name",
       "w": 270
+    },
+    {
+      "sel": ".tabs .tab",
+      "st": "hover",
+      "col": "#f2b632"
     }
   ],
-  "layoutCss": "#ball-grid{width:359px!important}\n#set-home{width:1493px!important}\n#set-title > h2.mc-name{width:270px!important}",
+  "layoutCss": "#ball-grid{width:359px!important}\n#set-home{width:1493px!important}\n#set-title > h2.mc-name{width:270px!important}\n.tabs .tab:hover,.tabs .tab.dx-hover{color:#f2b632!important}",
   "nav": {
     "groups": [
       {

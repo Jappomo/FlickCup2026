@@ -6,16 +6,16 @@
 // Script order: after customize.js (renderLook is wrapped), before start.js.
 const TB={part:'table',built:false};
 const TB_IC={
-  table:'<svg viewBox="0 0 32 26" aria-hidden="true"><path d="M4 8h24l3 6H1z" fill="currentColor"/><path d="M4 14v10M28 14v10" stroke="currentColor" stroke-width="3"/></svg>',
-  field:'<svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 1v20" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-  borders:'<svg viewBox="0 0 32 22" aria-hidden="true"><rect x="2" y="2" width="28" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
-  legs:'<svg viewBox="0 0 26 28" aria-hidden="true"><rect x="1" y="1" width="24" height="5" fill="currentColor"/><path d="M3 6h5l-1 21H4zM18 6h5l-1 21h-3z" fill="currentColor"/></svg>',
-  goals:'<svg viewBox="0 0 32 22" aria-hidden="true"><path d="M2 21V2h28v19" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 2v19M16 2v19M23 2v19M2 9h28M2 15h28" stroke="currentColor" stroke-width="1" opacity=".6"/></svg>',
-  trinket:'<svg viewBox="0 0 20 30" aria-hidden="true"><path d="M3 2v27" stroke="currentColor" stroke-width="3"/><path d="M4 3l14 5-14 5z" fill="currentColor"/></svg>',
-  banner:'<svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="6" width="30" height="10" fill="currentColor"/><path d="M5 11h22" stroke="#0f2240" stroke-width="2" stroke-dasharray="3 2"/></svg>',
-  ball:'<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 9l4.5 3.3-1.7 5.2h-5.6l-1.7-5.2z" fill="currentColor"/></svg>'};
+  get table(){return uiIcon('part-table');},
+  get field(){return uiIcon('part-field');},
+  get borders(){return uiIcon('part-borders');},
+  get legs(){return uiIcon('part-legs');},
+  get goals(){return uiIcon('part-goals');},
+  get trinket(){return uiIcon('part-trinket');},
+  get banner(){return uiIcon('part-banner');},
+  get ball(){return uiIcon('part-ball');}};
 const TB_PARTS=[['table','Table'],['field','Field'],['borders','Borders',1],['legs','Legs',1],['goals','Goals',1],['trinket','Trinket'],['banner','Banner'],['ball','Ball']];
-const TB_LOCK='<span class="lock" aria-hidden="true"><svg width="10" height="11" viewBox="0 0 10 11"><rect x="1" y="5" width="8" height="6" rx="1" fill="#f2b632"/><path d="M3 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="#f2b632" stroke-width="1.6"/></svg></span>';
+const TB_LOCK='<span class="lock" aria-hidden="true">'+uiIcon('lock','',{width:10,height:11})+'</span>';
 function tbBuild(){
   const host=$('#cust-table');if(!host)return false;if(TB.built)return true;TB.built=true;host.classList.add('tb2');
   const rail=document.createElement('nav');rail.className='cardbox tb-rail';rail.id='tb-rail';rail.setAttribute('aria-label','Table parts');rail.dataset.ui='ground-parts';
@@ -59,7 +59,7 @@ function tbRender(){
   tbAct(p,pv&&!owns(p,pv.id)?pv.id:null);
 }
 // the corner of an item: its price (or the Album card lock) when you don't own it, a tick on the one in use
-function tbCorner(p,id,inUse){if(owns(p,id))return inUse?'<span class="tb-c use" aria-label="In use"><svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>':'';
+function tbCorner(p,id,inUse){if(owns(p,id))return inUse?'<span class="tb-c use" aria-label="In use">'+uiIcon('check')+'</span>':'';
   const c=needCard(p,id);if(c)return '<span class="tb-c card" title="'+(c.chal?'A challenge':'Album card')+'">'+TB_LOCK+'</span>';
   return `<span class="tb-c buy${(HOBBY.n||0)<priceOf(p,id)?' poor':''}">${coinTag(priceOf(p,id))}</span>`;}
 // the Buy button under the preview, for the previewed item you don't own

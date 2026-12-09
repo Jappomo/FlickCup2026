@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "graphs": {
+    "ev1": {
+      "name": "New events",
+      "on": true,
+      "nodes": {
+        "e1": {
+          "type": "event",
+          "event": "fullTime",
+          "who": "any",
+          "x": -352,
+          "y": 8
+        },
+        "a1": {
+          "type": "action",
+          "x": 104,
+          "y": 70,
+          "ops": [
+            {
+              "op": "sound",
+              "value": "finalwhistle"
+            }
+          ]
+        }
+      },
+      "edges": [
+        [
+          "e1",
+          "out",
+          "a1",
+          "in"
+        ]
+      ]
+    },
+    "ev2": {
+      "name": "New events",
+      "on": true,
+      "nodes": {},
+      "edges": []
+    }
+  }
+}

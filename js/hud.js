@@ -11,8 +11,8 @@ function updateHud(){renderLog();
   for(let t=0;t<2;t++){$('#ab'+t).textContent=AB(t);$('#k'+t).style.background=kitOf(t).ui;$('#s'+t).textContent=S.score[t];$('#sbt'+t).classList.toggle('poss',S.running&&S.poss===t);
     $('#bar'+t).style.width=(S.bar[t]/BAR_MAX*100)+'%';$('#mb'+t).classList.toggle('full',S.bar[t]>=BAR_MAX);}
   $('#half').textContent=S.golden?'Golden goal':S.timeUp?'Last turn':S.half===1?'1st half':'2nd half';
-  const lockTxt=(S.phase==='attack'&&S.lastFigCount>=MAXF)?' · figure resting':'';
-  const tot=SETUP[S.setupKind]||(S.setupKind==='intercept'?1:0);
+  const lockTxt=(S.phase==='attack'&&S.lastFigCount>=MAXF)||(S.phase==='defend'&&blockRest(S.active)>=0)?' · figure resting':'';
+  const tot=SETUP[S.setupKind]||(S.setupKind==='intercept'||S.setupKind==='called'?1:0);
   $('#flickc').textContent=!S.running||S.phase==='end'?'':S.phase==='take'?'Pick a taker':S.setupKind==='penalty'?'Penalty':S.setupKind?`Positional ${tot-S.setupLeft}/${tot}`:`Flick ${S.flicks+1}${lockTxt}`;
   const pr=$('#prompt');
   if(!S.running||S.phase==='idle'){pr.hidden=true;}
@@ -22,6 +22,7 @@ function updateHud(){renderLog();
     const armedMine=S.armed&&S.armedTeam===S.active;
     if(armedMine&&(S.phase==='attack'||S.phase==='defend')){t=SPECIALS[S.armed].name+(mine?'':` · ${A}`);s=mine?{finesse:'Pick the curl side, then flick through the ball.',maradona:'Flick into the ball: figure and ball run on together.',bicycle:'Play the ball off a teammate in the shooting area.',thread:'Aim the pass into space; the gold ring shows who runs.',moon:'Hit the ball with your block flick to clear it.'}[S.armed]:'';}
     else if(S.phase==='take'){t=mine?`${what}: pick your taker`:`${A} picking a taker`;s=mine?'Tap a figure, then one of the three rings (or press 1, 2, 3).':'';}
+    else if(S.phase==='attack'&&S.setupKind==='called'){t=mine?'Positional flick':`${A} repositioning`;s=mine?'Move one figure into place. The ball must not move.':'';}
     else if(S.phase==='attack'&&S.setupKind&&S.setupLeft>0){t=mine?`${what}: reposition or take it`:`${A} setting up`;s=mine?`${S.setupLeft} positional flick${S.setupLeft>1?'s':''} left with your other figures, or take it with the taker.`:'';}
     else if(S.phase==='attack'&&S.setupKind){t=mine?`Take the ${what.toLowerCase()}`:`${A} taking the ${what.toLowerCase()}`;s=mine?'Only the taker can play now.':'';}
     else if(S.phase==='attack'&&S.koPend){t=mine?'Kick-off':`${A} kicking off`;s=mine?'Pass it: the kicker cannot play the next flick.':'';}
@@ -45,6 +46,9 @@ function updateHud(){renderLog();
     $('#mstate').textContent=armed?'Active on your next flick':ok?'Ready: tap to use':full?momentWhy(mt):`${Math.round(S.bar[mt])}%`;
     mb.disabled=!ok;
   }
+  // Positional Flick call, next to the Moment: once per possession, only with the ball (yellow when it can be called)
+  {const pc=$('#btn-pos');if(pc){const on=S.running&&S.phase!=='end'&&mt!=null;pc.hidden=!on;
+    if(on){const why=posCallWhy(mt),ok=why===''&&localTurn()&&S.active===mt;pc.disabled=!ok;pc.classList.toggle('ready',ok);pc.title=ok?'Positional flick: move one figure into place for your next flick (the ball must not move). The opponents answer with one of theirs. Once per possession.':why;}}}
   $('#curl').hidden=!(S.armed==='finesse'&&localTurn()&&S.armedTeam===S.active&&S.phase==='attack');
   $('#net-banner').hidden=!(S.mode==='online'&&S.running&&S.phase!=='end'&&net.myTeam!=null&&!oppPeer());
   updateGlyphs();
@@ -54,7 +58,7 @@ function setInput(k){if(lastInput===k)return;lastInput=k;updateGlyphs();if(typeo
 function updateGlyphs(){
   const pad=lastInput==='pad',touch=lastInput==='touch';document.body.classList.toggle('padmode',pad);
   const g=(id,padTxt,keyTxt,cls)=>{const el=$(id);el.textContent=pad?padTxt:keyTxt;el.className='glyph'+(pad&&cls?' '+cls:'');el.hidden=touch;};
-  g('#g-skip','B','Space','b');g('#g-cam','R3','C','');g('#g-menu','≡','Esc','');g('#mglyph','X','M','x');
+  g('#g-skip','B','Space','b');g('#g-cam','R3','C','');g('#g-menu','≡','Esc','');g('#mglyph','X','M','x');g('#pglyph','Y',typeof keyName==='function'?keyName(KEY('position')):'P','y');
   // keeper out is RB + Y on a controller: both icons for the pad in use (controls.js), written out here
   g('#g-gk',typeof padLabel==='function'?padLabel(5)+'+'+padLabel(3):'RB+Y','G','');
   $('#g-lb').hidden=false;$('#g-rb').hidden=false;$('#g-lb').style.visibility=$('#g-rb').style.visibility=pad?'visible':'hidden';

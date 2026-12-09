@@ -216,8 +216,8 @@ function buy(part,id){if(owns(part,id))return true;const p=priceOf(part,id);
   const was=HOBBY.n||0;HOBBY.n=was-p;OWNED[part]=[...(OWNED[part]||[]),id];store.set('baize.owned',JSON.stringify(OWNED));syncHobby();hobbyRoll(was,HOBBY.n);hobbyFx('spend');sfx('coin');return true;}
 // a locked item: its price, or the Album card it needs (js/album.js)
 const needCard=(part,id)=>typeof cardLock==='function'?cardLock(part,id):null;
-function lockTag(part,id){const c=needCard(part,id);return c?`<span class="price cardtag" title="${String(c.title).replace(/"/g,'&quot;')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.2" fill="#f6c443" stroke="#6b4a08" stroke-width="1.5"/><path d="M9 8h6M9 12h6M9 16h3" stroke="#6b4a08" stroke-width="1.6" stroke-linecap="round"/></svg>Card</span>`:coinTag(priceOf(part,id));}
-const coinTag=n=>`<span class="price">${'<svg class="hb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6c443" stroke="#9a6d12" stroke-width="1.6"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#9a6d12" stroke-width="1.2" opacity=".6"/><path d="M9.2 7.5v9M14.8 7.5v9M9.2 12h5.6" stroke="#6b4a08" stroke-width="2" stroke-linecap="round"/></svg>'}${n}</span>`;
+function lockTag(part,id){const c=needCard(part,id);return c?`<span class="price cardtag" title="${String(c.title).replace(/"/g,'&quot;')}">${uiIcon('card-tag')}Card</span>`:coinTag(priceOf(part,id));}
+const coinTag=n=>`<span class="price">${uiIcon('hobby','hb-ic')}${n}</span>`;
 let lookPend=null;
 function lookCard(part,v,on,disabled){
   const b=document.createElement('button');b.className='lcard';b.setAttribute('aria-pressed',String(on));if(disabled)b.disabled=true;

@@ -1,0 +1,41 @@
+/* Flick Cup 2026 · css/wire.css (20 Nov 2026)
+   Wireframe theme: the same screens stripped to grey boxes and plain text, to judge layout and flow without the style.
+   On with html.ui-wire: data/ui.json "theme": "wire" (Distal > Assets > UI Library > Theme) or ?wire in the address.
+   Its own colours are the --wf-* variables below (edit them in the UI Library > Tokens > Wireframe). */
+:root{--wf-bg:#1d1d1d;--wf-box:#2b2b2b;--wf-box2:#363636;--wf-line:#8a8a8a;--wf-text:#e6e6e6;--wf-muted:#a0a0a0;--wf-sel:#e6e6e6;--wf-sel-ink:#151515;--wf-font:"Barlow","Segoe UI",system-ui,sans-serif;--wf-radius:3px}
+
+/* everything grey, the 3D table too */
+html.ui-wire{filter:grayscale(1)}
+/* the game's own colour names, flattened */
+html.ui-wire{--n0:var(--wf-bg);--n1:var(--wf-bg);--n2:var(--wf-box);--n3:var(--wf-box2);--steel:var(--wf-line);--mus:var(--wf-sel);--mus2:var(--wf-muted);--cream:var(--wf-text);--cream2:var(--wf-muted);--ink:var(--wf-sel-ink);
+  --grain:none;--plate:var(--wf-box);--plate-hi:var(--wf-box2);--bg0:var(--wf-bg);--bg1:var(--wf-bg);--bg2:var(--wf-box);--text:var(--wf-text);--muted:var(--wf-muted);
+  --glass:var(--wf-box);--glass2:var(--wf-box2);--line:var(--wf-line);--accent:var(--wf-sel);--accent-ink:var(--wf-sel-ink);--accent2:var(--wf-sel);--orange:var(--wf-muted);--cyan:var(--wf-sel);
+  --gold:var(--wf-sel);--gold2:var(--wf-muted);--warn:var(--wf-muted);--tile:var(--wf-box);--sel:var(--wf-sel);--f-display:var(--wf-font);--f-body:var(--wf-font)}
+
+/* no decoration: pictures behind the menus, grain, shadows, glows, gradients, slants */
+html.ui-wire .hub-bg{display:none!important}
+html.ui-wire :is(#hub,#ft,#pack,#osk,#htoast,#title,#toast,#ui-bar,.np,.hud,#hud,#sb){background-image:none!important}
+html.ui-wire :is(#hub,#ft,#title){background:var(--wf-bg)!important}
+html.ui-wire :is(#hub,#ft,#pack,#osk,#htoast,#title,#toast,#ui-bar,.np,.hud,#hud,#sb,#prac,.dpanel) *{text-shadow:none!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;clip-path:none!important;font-family:var(--wf-font)!important;font-style:normal!important;letter-spacing:0!important}
+html.ui-wire :is(#hub,#ft,#pack,#osk,#htoast,#title,#toast,#ui-bar,.np) *:not(svg):not(svg *):not(img):not(.glyph){background-image:none!important}
+html.ui-wire :is(#hub,#ft,#title) *::before,html.ui-wire :is(#hub,#ft,#title) *::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+
+/* every box you can press: a grey box with a thin line */
+html.ui-wire :is(#hub,#ft,#pack,#osk,#title,#prac) :is(button,.tile,.chip,.tab,.big,.mc-card,.lcard,.kcar-cur,.kcar-arr,.kopb,.kv,.dbtn,.tbtn,.tb-part,select,input:not([type=range]):not([type=checkbox])){
+  background:var(--wf-box)!important;color:var(--wf-text)!important;border:1px solid var(--wf-line)!important;border-radius:var(--wf-radius)!important;outline-offset:2px}
+/* panels and cards: an outline only */
+html.ui-wire :is(#hub,#ft,#pack) :is(.cardbox,.panel>section,.card,.box,.lcard,.mc-card,.ch-row,.bc,.tnode,.t2-path,.se-big){border:1px dashed var(--wf-line)!important;border-radius:var(--wf-radius)!important}
+/* picked, on: inverted (the :is(*,input...) only lifts these rules over the box rule above) */
+html.ui-wire :is(#hub,#ft,#pack,#osk,#title,#prac) :is(.on,.sel,[aria-pressed=true],[aria-selected=true]):is(*,input:not([type=range]):not([type=checkbox])){background:var(--wf-sel)!important;color:var(--wf-sel-ink)!important;border-color:var(--wf-sel)!important}
+html.ui-wire :is(#hub,#ft,#pack,#osk,#title,#prac) :is(.on,.sel,[aria-pressed=true],[aria-selected=true]) :is(*,input:not([type=range]):not([type=checkbox])){color:var(--wf-sel-ink)!important}
+/* controller focus: a thick ring */
+html.ui-wire .ui-on:is(*,input:not([type=range]):not([type=checkbox])){outline:3px solid var(--wf-sel)!important;outline-offset:3px!important}
+html.ui-wire :is(button,.tile,.chip,.tab,.big):is(:disabled,[aria-disabled=true],.locked){opacity:.45!important}
+/* icons: the line colour of the text around them */
+html.ui-wire svg[data-ic]{color:inherit}
+/* controller buttons: a plain ring */
+html.ui-wire .glyph{background:transparent!important;color:var(--wf-text)!important;border:1px solid var(--wf-line)!important;border-radius:999px!important}
+/* pictures and 3D previews stay (grey), as grey cards */
+html.ui-wire :is(#hub,#ft,#pack) img{outline:1px dashed var(--wf-line);outline-offset:-1px}
+/* text: plain, one family */
+html.ui-wire :is(#hub,#ft,#title) :is(h1,h2,h3,.h,.tn,.mc-t){font-weight:700!important}

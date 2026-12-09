@@ -76,6 +76,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(hit&&hit.fig!==undefined){
     if(eligible(hit.fig))sel=hit.fig;
     else if(bodies[hit.fig].team===S.active&&S.phase==='attack')flashSub('That figure has had three flicks in a row. Pick another.');
+    else if(bodies[hit.fig].team===S.active&&S.phase==='defend'&&typeof blockRest==='function'&&blockRest(S.active)===hit.fig)flashSub('That figure has blocked three times in a row. Pick another.');
   }
   if(sel<0)return;
   Object.assign(ptr,{on:true,mode:'pull',id:e.pointerId,sx:e.clientX,sy:e.clientY,px:e.clientX,py:e.clientY,ax:0,ay:0,s:0,peak:0,hist:[{s:0,t:e.timeStamp}],dx:0,dz:0});
@@ -150,6 +151,7 @@ window.addEventListener('keydown',e=>{
   if(e.code===KEY('skip')){e.preventDefault();if(S.phase==='defend')skipDefend();}
   if(e.code===KEY('nextFig')){e.preventDefault();cycleSel(e.shiftKey?-1:1);}
   if(e.code===KEY('moment'))activateMoment(S.active);
+  if(e.code===KEY('position'))callPositional(S.active);
   if(e.code===KEY('music')){ensureAudio();music.next();}
   if(e.code===KEY('keeper')&&localTurn())gkToggle(S.active);
   if(S.phase==='attack'&&S.armed==='finesse'&&S.armedTeam===S.active){if(e.code===KEY('curlL'))setCurl(-1);if(e.code===KEY('curlR'))setCurl(1);}
@@ -244,6 +246,8 @@ function pollPads(dt){
       // B: skip the block when defending, otherwise drop the aim
       if(edge(1)){st.rs='cool';clearAim();if(S.phase==='defend')skipDefend();}
       if(edge(2))activateMoment(team);
+      // Y on its own (RB + Y is the keeper): call a Positional Flick
+      if(edge(3)&&!R1)callPositional(team);
       if(S.phase==='attack'&&S.armed==='finesse'&&S.armedTeam===team&&edge(7))setCurl(curlSign<0?1:-1);
       // L1: cancel the charge, or move to the next figure
       if(edge(4)){if(st.rs==='load'&&(st.dx||st.dz)){st.rs='cool';clearAim();flashSub('Flick cancelled');sfx('clack',8);}else cycleSel(1);}

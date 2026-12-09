@@ -1,0 +1,350 @@
+{
+ "version": 1,
+ "rev": 1,
+ "note": "Icons of the interface (Distal > Assets > UI Library). Each icon is one SVG file; the game draws it with uiIcon(name) or <svg data-ic=\"name\">.",
+ "style": {
+  "mono": false,
+  "stroke": 1,
+  "colors": {}
+ },
+ "icons": {
+  "pad": {
+   "file": "img/ui/icons/pad.svg",
+   "group": "Controls",
+   "label": "Controller"
+  },
+  "plus": {
+   "file": "img/ui/icons/plus.svg",
+   "group": "Status",
+   "label": "Plus / more"
+  },
+  "shield": {
+   "file": "img/ui/icons/shield.svg",
+   "group": "Status",
+   "label": "Shield (only mine)"
+  },
+  "chevron-down": {
+   "file": "img/ui/icons/chevron-down.svg",
+   "group": "Status",
+   "label": "Chevron down"
+  },
+  "drill-3v3": {
+   "file": "img/ui/icons/drill-3v3.svg",
+   "group": "Training",
+   "label": "Drill: 3v3"
+  },
+  "drill-kickoff": {
+   "file": "img/ui/icons/drill-kickoff.svg",
+   "group": "Training",
+   "label": "Drill: Kick-off"
+  },
+  "drill-foul": {
+   "file": "img/ui/icons/drill-foul.svg",
+   "group": "Training",
+   "label": "Drill: Foul kick"
+  },
+  "drill-corner": {
+   "file": "img/ui/icons/drill-corner.svg",
+   "group": "Training",
+   "label": "Drill: Corner"
+  },
+  "drill-throw": {
+   "file": "img/ui/icons/drill-throw.svg",
+   "group": "Training",
+   "label": "Drill: Throw-in"
+  },
+  "drill-rondo": {
+   "file": "img/ui/icons/drill-rondo.svg",
+   "group": "Training",
+   "label": "Drill: Rondo"
+  },
+  "drill-shoot": {
+   "file": "img/ui/icons/drill-shoot.svg",
+   "group": "Training",
+   "label": "Drill: Shooting"
+  },
+  "reset": {
+   "file": "img/ui/icons/reset.svg",
+   "group": "Status",
+   "label": "Reset"
+  },
+  "pin": {
+   "file": "img/ui/icons/pin.svg",
+   "group": "Status",
+   "label": "Spot / pin"
+  },
+  "star-line": {
+   "file": "img/ui/icons/star-line.svg",
+   "group": "Status",
+   "label": "Star (outline)"
+  },
+  "hobby": {
+   "file": "img/ui/icons/hobby.svg",
+   "group": "Rewards",
+   "label": "Hobby coin"
+  },
+  "mode-solo": {
+   "file": "img/ui/icons/mode-solo.svg",
+   "group": "Modes",
+   "label": "Mode: Solo"
+  },
+  "person": {
+   "file": "img/ui/icons/person.svg",
+   "group": "Status",
+   "label": "Person (players online)"
+  },
+  "mode-online": {
+   "file": "img/ui/icons/mode-online.svg",
+   "group": "Modes",
+   "label": "Mode: Online"
+  },
+  "mode-local": {
+   "file": "img/ui/icons/mode-local.svg",
+   "group": "Modes",
+   "label": "Mode: Local"
+  },
+  "mode-tutorial": {
+   "file": "img/ui/icons/mode-tutorial.svg",
+   "group": "Modes",
+   "label": "Mode: Tutorial"
+  },
+  "mode-training": {
+   "file": "img/ui/icons/mode-training.svg",
+   "group": "Modes",
+   "label": "Mode: Training"
+  },
+  "kick-taker": {
+   "file": "img/ui/icons/kick-taker.svg",
+   "group": "Tactics",
+   "label": "Kick-off taker"
+  },
+  "kick-partner": {
+   "file": "img/ui/icons/kick-partner.svg",
+   "group": "Tactics",
+   "label": "Kick-off partner"
+  },
+  "view-player": {
+   "file": "img/ui/icons/view-player.svg",
+   "group": "Tactics",
+   "label": "View: outfield player"
+  },
+  "view-keeper": {
+   "file": "img/ui/icons/view-keeper.svg",
+   "group": "Tactics",
+   "label": "View: goalkeeper"
+  },
+  "badge": {
+   "file": "img/ui/icons/badge.svg",
+   "group": "Brand",
+   "label": "Club badge (logo mark)"
+  },
+  "sound": {
+   "file": "img/ui/icons/sound.svg",
+   "group": "Status",
+   "label": "Sound (on / off)"
+  },
+  "trophy": {
+   "file": "img/ui/icons/trophy.svg",
+   "group": "Rewards",
+   "label": "Trophy (challenge)"
+  },
+  "check-bold": {
+   "file": "img/ui/icons/check-bold.svg",
+   "group": "Status",
+   "label": "Tick (done)"
+  },
+  "card-lock": {
+   "file": "img/ui/icons/card-lock.svg",
+   "group": "Rewards",
+   "label": "Card (locked by a card)"
+  },
+  "card-tag": {
+   "file": "img/ui/icons/card-tag.svg",
+   "group": "Rewards",
+   "label": "Card tag (price)"
+  },
+  "reward-pack": {
+   "file": "img/ui/icons/reward-pack.svg",
+   "group": "Rewards",
+   "label": "Card pack"
+  },
+  "reward-card": {
+   "file": "img/ui/icons/reward-card.svg",
+   "group": "Rewards",
+   "label": "Album card"
+  },
+  "reward-ball": {
+   "file": "img/ui/icons/reward-ball.svg",
+   "group": "Rewards",
+   "label": "Ball"
+  },
+  "reward-crest": {
+   "file": "img/ui/icons/reward-crest.svg",
+   "group": "Rewards",
+   "label": "Crest part"
+  },
+  "reward-pattern": {
+   "file": "img/ui/icons/reward-pattern.svg",
+   "group": "Rewards",
+   "label": "Kit pattern"
+  },
+  "reward-music": {
+   "file": "img/ui/icons/reward-music.svg",
+   "group": "Rewards",
+   "label": "Music track"
+  },
+  "star": {
+   "file": "img/ui/icons/star.svg",
+   "group": "Rewards",
+   "label": "Star"
+  },
+  "cup": {
+   "file": "img/ui/icons/cup.svg",
+   "group": "Rewards",
+   "label": "Cup"
+  },
+  "stadium": {
+   "file": "img/ui/icons/stadium.svg",
+   "group": "Season",
+   "label": "Stadium"
+  },
+  "check-white": {
+   "file": "img/ui/icons/check-white.svg",
+   "group": "Status",
+   "label": "Tick (white)"
+  },
+  "lock": {
+   "file": "img/ui/icons/lock.svg",
+   "group": "Status",
+   "label": "Padlock"
+  },
+  "part-table": {
+   "file": "img/ui/icons/part-table.svg",
+   "group": "The Ground",
+   "label": "Part: Table"
+  },
+  "part-field": {
+   "file": "img/ui/icons/part-field.svg",
+   "group": "The Ground",
+   "label": "Part: Field"
+  },
+  "part-borders": {
+   "file": "img/ui/icons/part-borders.svg",
+   "group": "The Ground",
+   "label": "Part: Borders"
+  },
+  "part-legs": {
+   "file": "img/ui/icons/part-legs.svg",
+   "group": "The Ground",
+   "label": "Part: Legs"
+  },
+  "part-goals": {
+   "file": "img/ui/icons/part-goals.svg",
+   "group": "The Ground",
+   "label": "Part: Goals"
+  },
+  "part-trinket": {
+   "file": "img/ui/icons/part-trinket.svg",
+   "group": "The Ground",
+   "label": "Part: Trinket"
+  },
+  "part-banner": {
+   "file": "img/ui/icons/part-banner.svg",
+   "group": "The Ground",
+   "label": "Part: Banner"
+  },
+  "part-ball": {
+   "file": "img/ui/icons/part-ball.svg",
+   "group": "The Ground",
+   "label": "Part: Ball"
+  },
+  "check": {
+   "file": "img/ui/icons/check.svg",
+   "group": "Status",
+   "label": "Tick"
+  },
+  "cup-final": {
+   "file": "img/ui/icons/cup-final.svg",
+   "group": "Rewards",
+   "label": "Cup (bracket final)"
+  }
+ },
+ "glyphs": {
+  "on": false,
+  "note": "Button pictures per controller family. on: show them in the game instead of the drawn letters.",
+  "sets": {
+   "xbox": {
+    "A": "img/ui/glyphs/xbox/a.svg",
+    "B": "img/ui/glyphs/xbox/b.svg",
+    "X": "img/ui/glyphs/xbox/x.svg",
+    "Y": "img/ui/glyphs/xbox/y.svg",
+    "LB": "img/ui/glyphs/xbox/lb.svg",
+    "RB": "img/ui/glyphs/xbox/rb.svg",
+    "LT": "img/ui/glyphs/xbox/lt.svg",
+    "RT": "img/ui/glyphs/xbox/rt.svg",
+    "View": "img/ui/glyphs/xbox/view.svg",
+    "Menu": "img/ui/glyphs/xbox/menu.svg",
+    "LS": "img/ui/glyphs/xbox/ls.svg",
+    "RS": "img/ui/glyphs/xbox/rs.svg",
+    "▲": "img/ui/glyphs/xbox/dpad-up.svg",
+    "▼": "img/ui/glyphs/xbox/dpad-down.svg",
+    "◀": "img/ui/glyphs/xbox/dpad-left.svg",
+    "▶": "img/ui/glyphs/xbox/dpad-right.svg"
+   },
+   "ps": {
+    "✕": "img/ui/glyphs/ps/cross.svg",
+    "○": "img/ui/glyphs/ps/circle.svg",
+    "□": "img/ui/glyphs/ps/square.svg",
+    "△": "img/ui/glyphs/ps/triangle.svg",
+    "L1": "img/ui/glyphs/ps/l1.svg",
+    "R1": "img/ui/glyphs/ps/r1.svg",
+    "L2": "img/ui/glyphs/ps/l2.svg",
+    "R2": "img/ui/glyphs/ps/r2.svg",
+    "Create": "img/ui/glyphs/ps/create.svg",
+    "Options": "img/ui/glyphs/ps/options.svg",
+    "L3": "img/ui/glyphs/ps/l3.svg",
+    "R3": "img/ui/glyphs/ps/r3.svg",
+    "▲": "img/ui/glyphs/ps/dpad-up.svg",
+    "▼": "img/ui/glyphs/ps/dpad-down.svg",
+    "◀": "img/ui/glyphs/ps/dpad-left.svg",
+    "▶": "img/ui/glyphs/ps/dpad-right.svg"
+   },
+   "deck": {
+    "A": "img/ui/glyphs/deck/a.svg",
+    "B": "img/ui/glyphs/deck/b.svg",
+    "X": "img/ui/glyphs/deck/x.svg",
+    "Y": "img/ui/glyphs/deck/y.svg",
+    "L1": "img/ui/glyphs/deck/l1.svg",
+    "R1": "img/ui/glyphs/deck/r1.svg",
+    "L2": "img/ui/glyphs/deck/l2.svg",
+    "R2": "img/ui/glyphs/deck/r2.svg",
+    "View": "img/ui/glyphs/deck/view.svg",
+    "≡": "img/ui/glyphs/deck/menu.svg",
+    "L3": "img/ui/glyphs/deck/l3.svg",
+    "R3": "img/ui/glyphs/deck/r3.svg",
+    "▲": "img/ui/glyphs/deck/dpad-up.svg",
+    "▼": "img/ui/glyphs/deck/dpad-down.svg",
+    "◀": "img/ui/glyphs/deck/dpad-left.svg",
+    "▶": "img/ui/glyphs/deck/dpad-right.svg"
+   },
+   "switch": {
+    "B": "img/ui/glyphs/switch/b.svg",
+    "A": "img/ui/glyphs/switch/a.svg",
+    "Y": "img/ui/glyphs/switch/y.svg",
+    "X": "img/ui/glyphs/switch/x.svg",
+    "L": "img/ui/glyphs/switch/l.svg",
+    "R": "img/ui/glyphs/switch/r.svg",
+    "ZL": "img/ui/glyphs/switch/zl.svg",
+    "ZR": "img/ui/glyphs/switch/zr.svg",
+    "−": "img/ui/glyphs/switch/minus.svg",
+    "+": "img/ui/glyphs/switch/plus.svg",
+    "LS": "img/ui/glyphs/switch/ls.svg",
+    "RS": "img/ui/glyphs/switch/rs.svg",
+    "▲": "img/ui/glyphs/switch/dpad-up.svg",
+    "▼": "img/ui/glyphs/switch/dpad-down.svg",
+    "◀": "img/ui/glyphs/switch/dpad-left.svg",
+    "▶": "img/ui/glyphs/switch/dpad-right.svg"
+   }
+  }
+ }
+}

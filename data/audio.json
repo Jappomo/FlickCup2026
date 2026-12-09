@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "sounds": {
+    "whistle": {
+      "name": "Whistle",
+      "layers": [
+        {
+          "k": "file",
+          "src": "audio_referee-whistle_01.mp3",
+          "vol": 0.8,
+          "rate": 1
+        }
+      ]
+    },
+    "tock": {
+      "name": "Figure hits figure",
+      "cool": 35,
+      "group": "hit",
+      "layers": [
+        {
+          "k": "file",
+          "src": "homemade_sfx-soft-body-impact-295404.mp3",
+          "vol": 0.8,
+          "rate": 1.2,
+          "delay": 0
+        }
+      ],
+      "rand": 1,
+      "pitch": -0.5,
+      "vol": 0.55
+    },
+    "finalwhistle": {
+      "name": "FinalWhistle",
+      "layers": [
+        {
+          "k": "sound",
+          "id": "whistle",
+          "delay": 0.55
+        },
+        {
+          "k": "sound",
+          "id": "whistle",
+          "delay": 0
+        },
+        {
+          "k": "sound",
+          "id": "whistle",
+          "delay": 1.1
+        }
+      ],
+      "rand": 0.7,
+      "pitch": -1
+    }
+  },
+  "mix": {
+    "crowd": 0.4
+  }
+}

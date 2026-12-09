@@ -63,7 +63,7 @@ const music=(()=>{
     deck=1-deck;const d=decks[deck];wire(d);clearTimeout(d.st);
     d.el.src=track.src;d.el.currentTime=0;if(!d.g)d.el.volume=0;
     const p=d.el.play();if(p&&p.catch)p.catch(()=>{});
-    fade(d,1,sec||3.2);cur=1;lastTrack=track;showNP(track);renderTracks();
+    fade(d,1,sec||(typeof audMix==='function'?audMix('fadeIn'):3.2));cur=1;lastTrack=track;showNP(track);renderTracks();
     d.el.onended=()=>{if(d===decks[deck])next();};
   }
   function pickRandom(){const list=enabled().filter(t=>t!==lastTrack);const pool=list.length?list:enabled();return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;}
@@ -110,7 +110,7 @@ const ambience=(()=>{
   function wanted(){return S.running&&S.phase!=='end'&&$('#hub').hidden&&$('#ft').hidden&&!SET.mute&&SET.crowd>0;}
   function update(){
     if(!AC||!BUS)return;
-    const want=wanted(),t=AC.currentTime,lvl=(SET.crowd/100)*0.32;
+    const want=wanted(),t=AC.currentTime,lvl=(SET.crowd/100)*(typeof audMix==='function'?audMix('crowd'):0.32);
     if(want&&!buf){load();return;}
     if(want){
       if(!src){src=AC.createBufferSource();src.buffer=buf;src.loop=true;const [a,z]=edges(buf);src.loopStart=a;src.loopEnd=z;src.connect(BUS.am);src.start(0,a+Math.random()*(z-a));}

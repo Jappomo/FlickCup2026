@@ -56,7 +56,7 @@ function placeTaker(team,sx,sz,forced){
   if(forced>=0)best=forced;else for(let i=0;i<10;i++){const b=bodies[team*10+i];if(b.off)continue;const d=Math.hypot(b.x-sx,b.z-sz);if(d<bd){bd=d;best=b.id;}}
   const b=bodies[best];b.x=sx;b.z=sz;faceTo(b,ball.x,ball.z);return best;
 }
-function resetPossession(team){S.possN++;S.poss=team;S.active=team;S.phase='attack';S.flicks=0;S.lastFig=-1;S.lastFigCount=0;S.setupLeft=0;S.setupKind='';S.taker=-1;S.koPend=false;}
+function resetPossession(team){if(team!==S.poss&&S.posCall)S.posCall[team]=false;S.possN++;S.poss=team;S.active=team;S.phase='attack';S.flicks=0;S.lastFig=-1;S.lastFigCount=0;S.blkFig=[-1,-1];S.blkN=[0,0];S.setupLeft=0;S.setupKind='';S.taker=-1;S.koPend=false;}
 function takeSpots(){
   // three spots behind the ball: behind = against the team's direction; for throw-ins, outside the touchline; for corners, outside the corner
   const k=S.setupKind,d=dirOf(S.active),r=RF+RB+0.9;let ang;
@@ -99,7 +99,7 @@ function kickoff(team){
 function newMatch(o){S.log=[];playMsg=null;S.paid=false;S.conceded=false;
   leaveDrills();o=o||{};
   S.ballV=o.ball||BALL.mine||((BALL.variants[0]||{}).id||'');showBall();S.lookV=o.look||lookStr(LOOKSEL);showLook();
-  S.golden=false;S.score=[0,0];S.half=1;S.clock=S.halfLen;S.running=true;S.paused=false;S.ko1=0;S.bar=[0,0];S.armed='';S.armedTeam=-1;
+  S.golden=false;S.score=[0,0];S.half=1;S.clock=S.halfLen;S.running=true;S.paused=false;S.ko1=0;S.bar=[0,0];S.posCall=[false,false];S.armed='';S.armedTeam=-1;
   MBAL=BAL;applySquadStats();$('#ft').hidden=true;kickoff(0);ambience.update();
 }
 function addBar(t,v){if(S.noMoments)return;if(t===0||t===1)S.bar[t]=Math.min(BAR_MAX,S.bar[t]+v);}
@@ -183,7 +183,7 @@ function resolveAttack(ctx){
     // positional flick: the ball never moves for it
     if(ctx.bmoved||ctx.hit||ctx.goal||ctx.out){ball.x=ctx.bx;ball.z=ctx.bz;ball.vx=ball.vz=0;separate();}
     S.setupLeft--;S.phase='defend';S.active=def;
-    if(S.setupKind==='intercept'){S.setupKind='';S.setupLeft=0;S.taker=-1;S.msg={t:'Positional flick',s:`${N(att)} play on after the block. ${N(def)} may block.`,c:att};return commit();}
+    if(S.setupKind==='intercept'||S.setupKind==='called'){const called=S.setupKind==='called';S.setupKind='';S.setupLeft=0;S.taker=-1;S.msg={t:'Positional flick',s:called?`${N(def)} answer with one positional flick, then ${N(att)} play on.`:`${N(att)} play on after the block. ${N(def)} may block.`,c:att};return commit();}
     const what=(SP_NAME[S.setupKind]||'set piece').toLowerCase();
     S.msg={t:'Positional flick',s:S.setupLeft>0?`${S.setupLeft} more allowed before the ${what}. ${N(def)} may block.`:`${N(att)} must take the ${what} next. ${N(def)} may block.`,c:att};
     return commit();
@@ -221,6 +221,8 @@ function resolveDefend(ctx){
     addBar(def,MBAL.bar.moon);return turnover(def,'To the Moon!',`${N(def)} clear their lines and win the ball.`);
   }
   S.defN++;
+  // blocks count like flicks: one figure at most MAXF blocks in a row (rule 20 Nov 2026); the keeper on his rod is not a pin
+  if(ctx.fig>=0&&ctx.fig<20){if(!S.blkFig)S.blkFig=[-1,-1],S.blkN=[0,0];if(S.blkFig[def]===ctx.fig)S.blkN[def]++;else{S.blkFig[def]=ctx.fig;S.blkN[def]=1;}}
   if(ctx.defTouch||ctx.goal||ctx.out){
     ball.x=ctx.bx;ball.z=ctx.bz;ball.vx=ball.vz=0;
     if(ctx.defTouch){const f=bodies[ctx.fig];f.x=ctx.fx;f.z=ctx.fz;f.vx=f.vz=0;S.ban={id:ctx.fig,n:S.defN};}
@@ -240,7 +242,11 @@ function eligible(id){
   if(S.phase==='defend'&&S.setupKind==='penalty')return id===21+S.active&&!!S.kOut[S.active];
   if(S.phase==='defend'&&S.ban&&S.ban.n===S.defN&&id===S.ban.id)return false;
   if(S.phase==='attack'&&S.lastFig===id&&S.lastFigCount>=MAXF)return false;
+  if(S.phase==='defend'&&blockRest(S.active)===id)return false;
   return S.phase==='attack'||S.phase==='defend';
+}
+// the figure that has blocked MAXF times in a row for this team and must rest (-1 = none)
+function blockRest(team){return S.blkFig&&S.blkN&&S.blkN[team]>=MAXF?S.blkFig[team]:-1;
 }
 function autoSelect(){
   if(S.phase==='take'){if(selPrefer>=0&&eligible(selPrefer)){sel=selPrefer;selPrefer=-1;}if(!eligible(sel)){let bd=1e9;for(let i=0;i<10;i++){const b=bodies[S.active*10+i];if(b.off)continue;const D=Math.hypot(b.x-ball.x,b.z-ball.z);if(D<bd){bd=D;sel=b.id;}}}return;}
@@ -302,6 +308,24 @@ function activateMoment(team){
   S.bar[team]=0;S.armed=matchSquads[team].special;S.armedTeam=team;
   S.msg={t:SPECIALS[S.armed].name,s:'Player of the Match Moment',m:1,c:team};selPrefer=sel;commit();
 }
+// Positional Flick call (3 Dec 2026): in possession, once per possession, a side may move one figure into a better
+// place without touching the ball; the other side then answers with one positional flick (their block), like the
+// set-up moves of corners and fouls. Not while defending, not in a set piece or the kick-off. Winning the ball back
+// gives the call again.
+const NO_TAKER=23; // a taker no figure is: every figure of the side may make the positional flick
+function posCallWhy(team){
+  if(!S.running||sim.running||team==null||team<0)return 'Not now';
+  if(S.posCall&&S.posCall[team])return 'Used this possession';
+  if(S.poss!==team||S.active!==team||S.phase!=='attack')return 'Only with the ball';
+  if(S.setupKind||S.taker>=0||S.koPend)return 'Not during a set piece';
+  if(S.armed&&S.armedTeam===team)return 'Not with a Moment armed';
+  return '';}
+function posCallOk(team){return posCallWhy(team)==='';}
+function callPositional(team){
+  if(!posCallOk(team))return;
+  if(!S.posCall)S.posCall=[false,false];S.posCall[team]=true;S.setupKind='called';S.setupLeft=1;S.taker=NO_TAKER;
+  S.msg={t:'Positional flick',s:`Move one figure into place without touching the ball. ${N(1-team)} then answer with one of theirs.`,c:team};
+  sfx('tock',20);commit();}
 function moment(text){if(S.mode!=='online'||isAuthority())banner(text,'',{m:1});}
 
 /* ================= simulation driver ================= */
@@ -426,7 +450,7 @@ function unpackPos(a,out){
   else{if(isFinite(bx))ball.x=bx;if(isFinite(bz))ball.z=bz;if(isFinite(k0))keepers[0].z=clamp(k0,-K_RANGE,K_RANGE);if(isFinite(k1))keepers[1].z=clamp(k1,-K_RANGE,K_RANGE);ball.hy=RB;}
   for(let t=0;t<2;t++){const j=65+t*3,x=+a[j]/10,z=+a[j+1]/10,y=+a[j+2]/100;if(!isFinite(x)||!isFinite(z))continue;if(out){out[j]=x;out[j+1]=z;out[j+2]=isFinite(y)?y:0;}else{const b=GKB(t);b.x=x;b.z=z;if(isFinite(y))b.yaw=y;}}
 }
-function packState(){return{v:2,seq:S.seq,running:S.running,score:S.score.slice(),half:S.half,clock:Math.round(S.clock*10)/10,halfLen:S.halfLen,phase:S.phase,poss:S.poss,active:S.active,flicks:S.flicks,lastFig:S.lastFig,lastFigCount:S.lastFigCount,ko1:S.ko1,setupLeft:S.setupLeft,setupKind:S.setupKind,bar:S.bar.slice(),ballV:S.ballV||'',lookV:S.lookV||'',armed:S.armed,armedTeam:S.armedTeam,kits:S.kits.slice(),sq:[serSquad(matchSquads[0]),serSquad(matchSquads[1])],bal:MBAL,log:S.log,tk:S.taker,tu:S.timeUp?1:0,kout:S.kOut.slice(),kat:S.kAt.slice(),pn:S.possN,ban:S.ban,dn:S.defN,ko:S.koPend?1:0,tg:S.tg?1:0,gg:S.golden?1:0,nm:S.noMoments?1:0,msg:S.msg,p:packPos()};}
+function packState(){return{v:2,seq:S.seq,running:S.running,score:S.score.slice(),half:S.half,clock:Math.round(S.clock*10)/10,halfLen:S.halfLen,phase:S.phase,poss:S.poss,active:S.active,flicks:S.flicks,lastFig:S.lastFig,lastFigCount:S.lastFigCount,ko1:S.ko1,setupLeft:S.setupLeft,setupKind:S.setupKind,pc:(S.posCall||[false,false]).slice(),bar:S.bar.slice(),ballV:S.ballV||'',lookV:S.lookV||'',armed:S.armed,armedTeam:S.armedTeam,kits:S.kits.slice(),sq:[serSquad(matchSquads[0]),serSquad(matchSquads[1])],bal:MBAL,log:S.log,tk:S.taker,tu:S.timeUp?1:0,kout:S.kOut.slice(),kat:S.kAt.slice(),pn:S.possN,ban:S.ban,dn:S.defN,bf:S.blkFig,bn:S.blkN,ko:S.koPend?1:0,tg:S.tg?1:0,gg:S.golden?1:0,nm:S.noMoments?1:0,msg:S.msg,p:packPos()};}
 const PHASES=['idle','attack','defend','goal','break','end','take'];
 function onRemoteState(d){
   if(!d||d.v!==2||!Array.isArray(d.p)||d.p.length!==POSLEN||!PHASES.includes(d.phase))return;
@@ -436,7 +460,7 @@ function onRemoteState(d){
   S.seq=int(d.seq,0,1e9,S.seq);S.running=!!d.running;S.score=[int(d.score&&d.score[0],0,99,0),int(d.score&&d.score[1],0,99,0)];
   S.half=int(d.half,1,2,1);S.halfLen=int(d.halfLen,60,900,300);S.clock=clamp(+d.clock||0,0,900);S.phase=d.phase;
   S.poss=int(d.poss,0,1,0);S.active=int(d.active,0,1,0);S.flicks=int(d.flicks,0,999,0);S.lastFig=int(d.lastFig,-1,22,-1);S.lastFigCount=int(d.lastFigCount,0,9,0);S.ko1=int(d.ko1,0,1,0);
-  S.setupLeft=int(d.setupLeft,0,3,0);S.setupKind=SETUP[d.setupKind]||d.setupKind==='intercept'||d.setupKind==='penalty'?d.setupKind:'';
+  S.setupLeft=int(d.setupLeft,0,3,0);S.setupKind=SETUP[d.setupKind]||d.setupKind==='intercept'||d.setupKind==='penalty'||d.setupKind==='called'?d.setupKind:'';S.posCall=Array.isArray(d.pc)&&d.pc.length===2?[!!d.pc[0],!!d.pc[1]]:[false,false];
   S.bar=[int(d.bar&&d.bar[0],0,BAR_MAX,0),int(d.bar&&d.bar[1],0,BAR_MAX,0)];
   S.ballV=typeof d.ballV==='string'?d.ballV.replace(/[^0-9]/g,'').slice(0,6):'';showBall();
   S.lookV=typeof d.lookV==='string'?lookStr(parseLookStr(d.lookV.slice(0,40))):'';showLook();
@@ -446,7 +470,7 @@ function onRemoteState(d){
   S.tg=!!d.tg;S.golden=!!d.gg;S.noMoments=!!d.nm;
   S.log=Array.isArray(d.log)?d.log.slice(0,12).filter(e=>e&&typeof e==='object').map(e=>({t:String(e.t||'').slice(0,40),s:String(e.s||'').slice(0,90),c:e.c===0||e.c===1?e.c:-1})):[];
   S.kOut=[0,1].map(t=>d.kout&&d.kout[t]?1:0);S.kAt=[0,1].map(t=>int(d.kat&&d.kat[t],-1,1e9,-1));S.possN=int(d.pn,0,1e9,0);syncGK();
-  S.taker=int(d.tk,-1,22,-1);S.timeUp=!!d.tu;S.defN=int(d.dn,0,1e6,0);S.koPend=!!d.ko;S.ban=d.ban&&isFinite(+d.ban.id)?{id:int(d.ban.id,0,22,0),n:int(d.ban.n,0,1e6,0)}:null;
+  S.taker=int(d.tk,-1,NO_TAKER,-1);S.timeUp=!!d.tu;S.defN=int(d.dn,0,1e6,0);S.koPend=!!d.ko;S.ban=d.ban&&isFinite(+d.ban.id)?{id:int(d.ban.id,0,22,0),n:int(d.ban.n,0,1e6,0)}:null;S.blkFig=[0,1].map(i=>int(d.bf&&d.bf[i],-1,22,-1));S.blkN=[0,1].map(i=>int(d.bn&&d.bn[i],0,9,0));
   if(Array.isArray(d.sq)){matchSquads=[parseSquad(d.sq[0],0),parseSquad(d.sq[1],1)];applySquadStats();}
   S.msg=d.msg&&typeof d.msg.t==='string'?{t:String(d.msg.t).slice(0,40),s:String(d.msg.s||'').slice(0,160),g:!!d.msg.g,w:!!d.msg.w,m:!!d.msg.m,c:d.msg.c===0||d.msg.c===1?d.msg.c:undefined}:null;
   unpackPos(d.p,null);stopAll();

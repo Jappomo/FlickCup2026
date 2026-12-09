@@ -23,7 +23,7 @@ const PAD_ACTIONS=[
   {id:'confirm',b:0,name:'Confirm',does:'Select in menus · place at spot 2'},
   {id:'back',b:1,name:'Back',does:'Back in menus · skip the block · drop the aim · place at spot 3'},
   {id:'moment',b:2,name:'Moment',does:'Use your Moment · place at spot 1 · turn all cards'},
-  {id:'camera',b:3,name:'Keeper / Equip',does:'With RB: keeper out or back · equip in the Album'},
+  {id:'camera',b:3,name:'Position / Keeper / Equip',does:'Positional flick · with RB: keeper out or back · equip in the Album'},
   {id:'prev',b:4,name:'Figure / Cancel',does:'Next figure · cancel a charge · previous tab'},
   {id:'next',b:5,name:'Modifier',does:'Hold: left stick slides the keeper, right stick zooms · next tab'},
   {id:'ltrig',b:6,name:'Soft flick',does:'Soft flick · previous section'},
@@ -33,7 +33,7 @@ const PAD_ACTIONS=[
   {id:'keeper',b:12,name:'D-pad up',does:'Move up in menus'},
 ];
 const KEY_ACTIONS=[
-  {id:'menu',name:'Menu and back',def:'Escape'},{id:'camera',name:'Reset camera',def:'KeyC'},{id:'moment',name:'Moment',def:'KeyM'},
+  {id:'menu',name:'Menu and back',def:'Escape'},{id:'camera',name:'Reset camera',def:'KeyC'},{id:'moment',name:'Moment',def:'KeyM'},{id:'position',name:'Positional flick',def:'KeyP'},
   {id:'keeper',name:'Keeper out',def:'KeyG'},{id:'skip',name:'Skip block',def:'Space'},{id:'nextFig',name:'Next figure (Shift: previous)',def:'Tab'},
   {id:'curlL',name:'Curl left',def:'KeyQ'},{id:'curlR',name:'Curl right',def:'KeyE'},{id:'music',name:'Next song',def:'KeyN'},
   {id:'spot1',name:'Set-piece spot 1',def:'Digit1'},{id:'spot2',name:'Set-piece spot 2',def:'Digit2'},{id:'spot3',name:'Set-piece spot 3',def:'Digit3'},
@@ -154,7 +154,7 @@ function ctlMapRender(){const box=document.querySelector('#hub .ctl-map');if(!bo
   const L3=padLabel(10),R3=padLabel(11),DN=padLabel(13);
   const rows=[['Flick','Press on the pitch, pull back, release','Left stick: pull back, then flick it forward'],
     ['Soft flick','Let go slowly',g('ltrig')+' while aiming'],['Cancel the aim','Right click, or Esc',g('prev')+' while aiming'],
-    ['Pick a figure','Click it, or '+k('nextFig'),g('prev')],['Moment',k('moment'),g('moment')],
+    ['Pick a figure','Click it, or '+k('nextFig'),g('prev')],['Moment',k('moment'),g('moment')],['Positional flick',k('position'),g('camera')],
     ['Curl (Finesse)',k('curlL')+' / '+k('curlR'),g('rtrig')+' switches it'],['Slide keeper (block)','Drag him, or '+k('curlL')+' / '+k('curlR'),'Hold '+g('next')+' + left stick'],
     ['Skip block',k('skip'),g('back')],['Keeper out / back',k('keeper'),'Hold '+g('next')+' + '+g('camera')],['Set-piece spot',k('spot1')+' / '+k('spot2')+' / '+k('spot3'),g('moment')+' / '+g('confirm')+' / '+g('back')],
     ['Turn the camera','Hold middle mouse and drag','Right stick'],['Move the camera',(SET.wasd===false?'Off (Settings > Controls) · ':'')+k('camF')+' '+k('camL')+' '+k('camB')+' '+k('camR')+' (Shift: faster)','–'],['Zoom','Mouse wheel','Hold '+g('next')+' + right stick'],

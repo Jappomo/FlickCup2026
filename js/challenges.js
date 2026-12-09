@@ -159,7 +159,7 @@ function chalLock(type,id){if(!ecoOn())return null;const c=chalFor(type,id);if(!
   owns=function(part,id){if(CARD_PARTS.includes(part)&&chalLock(part,id))return false;return bO(part,id);};
   buy=function(part,id){const l=chalLock(part,id);if(l&&!bL(part,id)){hobbyToast(`Complete the challenge "${l.title}" (My Club > Challenges).`);sfx('clack',10);return false;}return bB(part,id);};
   lockTag=function(part,id){const c=cardLock(part,id);if(c&&c.chal)return `<span class="price cardtag chaltag" title="${String(c.title).replace(/"/g,'&quot;')}">${CH_ICON}Challenge</span>`;return bT(part,id);};}
-const CH_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#f6c443" stroke="#6b4a08" stroke-width="1.5"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="#6b4a08" stroke-width="1.5"/><path d="M10.5 13h3v4h-3zM8 18h8v3H8z" fill="#f6c443" stroke="#6b4a08" stroke-width="1.3"/></svg>';
+const CH_ICON=uiIcon('trophy');
 
 /* ================= My Club > Challenges ================= */
 let chGroup='';
@@ -177,7 +177,7 @@ function chRender(){
   const chips=`<div class="seg ch-groups"><button class="chip" type="button" data-chg="" aria-pressed="${!chGroup}">All</button>${groups.map(g=>{const a=L.filter(c=>c.group===g);return `<button class="chip" type="button" data-chg="${g}" aria-pressed="${chGroup===g}">${CH_GROUPS[g]} <small>${a.filter(chDone).length}/${a.length}</small></button>`;}).join('')}</div>`;
   const show=L.filter(c=>!chGroup||c.group===chGroup),order=[...show.filter(c=>!chDone(c)),...show.filter(chDone)];
   const row=c=>{const d=chDone(c),p=Math.min(c.target,chProgress(c)),w=Math.round(p/c.target*100),fr=CH.fresh[c.id];
-    return `<div class="ch-row${d?' done':''}"><i class="ch-ic">${d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':CH_ICON}</i>
+    return `<div class="ch-row${d?' done':''}"><i class="ch-ic">${d?uiIcon('check-bold'):CH_ICON}</i>
       <div class="ch-t"><b>${hEsc(c.name)}${fr?' <em class="ch-new">New</em>':''}</b><span>${hEsc(chalText(c))}</span>
       ${d?`<small class="ch-when">Done ${new Date(CH.done[c.id]).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</small>`:`<div class="ch-bar"><i style="width:${w}%"></i></div><small class="ch-n">${p} / ${c.target}</small>`}
       ${c.reward?`<small class="ch-rw">Reward: ${hEsc(chRewardText(c.reward))}</small>`:''}</div></div>`;};

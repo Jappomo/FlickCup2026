@@ -131,6 +131,7 @@ $('#btn-menu').addEventListener('click',toggleMenu);
   mb.addEventListener('click',()=>{PL.more=!PL.more;store.set('baize.plays6',PL.more?'1':'0');if(!open){open=true;ap();}sync();renderLog();});
   me.addEventListener('click',()=>{PL.mine=!PL.mine;store.set('baize.playsMe',PL.mine?'1':'0');if(!open){open=true;ap();}sync();renderLog();});}
 $('#btn-moment').addEventListener('click',()=>activateMoment(myMomentTeam()));
+$('#btn-pos').addEventListener('click',()=>callPositional(myMomentTeam()));
 $('#curl-l').addEventListener('click',()=>setCurl(-1));$('#curl-r').addEventListener('click',()=>setCurl(1));
 $('#btn-rematch').addEventListener('click',()=>{$('#ft').hidden=true;newMatch();music.menu(false);applyVolumes();});
 $('#btn-ft-menu').addEventListener('click',()=>{if(S.tour||(net.tourMatch&&net.tourMatch.watch)){tourBack();return;}$('#ft').hidden=true;S.running=false;S.phase='idle';openMenu();});
@@ -164,7 +165,7 @@ function renderSquad(){
   for(let i=0;i<10;i++){let b=toks[i];if(!b){b=squadTok(i);mini.appendChild(b);}
     const [x,z]=F.pos[i],kp=F.kop.indexOf(i);
     b.style.left=((x+60)/120*100)+'%';b.style.top=((z+39)/78*100)+'%';
-    const html=shieldSVG(i===sqSlot?'url(#tokSel)':'url(#tokGold)','#1a0b40')+`<b>${NUMS[i]}</b><small>${F.lab[i]}</small>`+(kp===0?'<i class="kb"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 7.2l4 2.9-1.5 4.7h-5L8 10.1z\" fill=\"currentColor\"/><path d=\"M12 7.2V2.6M16 10.1l4.3-1.4M14.5 14.8l2.7 3.7M9.5 14.8l-2.7 3.7M8 10.1L3.7 8.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></i>':kp===1?'<i class="kb">2</i>':'');
+    const html=shieldSVG(i===sqSlot?'url(#tokSel)':'url(#tokGold)','#1a0b40')+`<b>${NUMS[i]}</b><small>${F.lab[i]}</small>`+(kp===0?'<i class="kb">'+uiIcon('kick-taker')+'</i>':kp===1?'<i class="kb">2</i>':'');
     if(b.dataset.h!==html){b.dataset.h=html;b.innerHTML=html;}
     setAttr(b,'aria-pressed',i===sqSlot);setAttr(b,'aria-label',`${F.lab[i]} ${myNames[sqTeam][i]}`);b.title=myNames[sqTeam][i];}
   {const pair=F.kop,role=kRole(F.pos[sqSlot]),k1=$('#btn-kick'),k2=$('#btn-kick2');
