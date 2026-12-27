@@ -48,11 +48,18 @@ nav a:first-child{margin-right:auto;padding:6px 0}nav svg{width:86px;height:50px
 #top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .flat #top h1{position:absolute;inset:0;width:auto;height:auto;clip-path:none;display:grid;place-items:center;font-size:18vw;text-align:center}
 .bar{width:100%;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:20px;align-items:end;font-size:clamp(17px,1.35vw,20px);line-height:1.35;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.bar p{max-width:28ch;text-wrap:balance}.bar strong{font:400 clamp(32px,4.4vw,68px)/1 var(--d);text-transform:uppercase;text-shadow:0 .04em 0 rgba(10,20,4,.7)}.bar p:last-child{padding-bottom:6px;transition:opacity .5s}.played .bar p:last-child{opacity:0}.flat .bar p:last-child{display:none}
+.bar p{max-width:28ch;text-wrap:balance}.bar strong{display:flex;align-items:center;font:400 clamp(40px,5.4vw,88px)/1 var(--d);text-transform:uppercase;white-space:nowrap;text-shadow:0 .045em 0 rgba(10,20,4,.75)}
+/* reborn: marker on red tape, slapped on after the ball has rolled in */
+.bar em{font:400 1.12em/1 var(--m);padding:.2em .42em .16em;margin-left:.2em;color:#FFF6E2;background:url(img/tape-red.webp) 0 0/100% 100%;rotate:-5deg;text-shadow:0 .04em 0 rgba(60,0,0,.6);filter:drop-shadow(0 .1em .1em rgba(0,0,0,.5))}
+.on .bar em{animation:slap .42s cubic-bezier(.3,0,.2,1) .55s both}
+.on .bar strong{animation:knock .3s ease-out .82s}
+@keyframes slap{0%{opacity:0;scale:2.6;rotate:14deg}65%{opacity:1;scale:.93;rotate:-7deg}100%{scale:1;rotate:-5deg}}
+@keyframes knock{30%{translate:0 5px}65%{translate:0 -2px}}
+.bar p:last-child{padding-bottom:6px;transition:opacity .5s}.played .bar p:last-child{opacity:0}.flat .bar p:last-child{display:none}
 nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-bezier(.2,.9,.25,1)}nav{translate:0 -14px}.on nav,.on .bar{opacity:1;translate:none}
 #grab{position:fixed;z-index:5;left:0;top:0;padding:0;border:0;background:none;border-radius:40%;cursor:grab;touch-action:none;visibility:hidden}
 #grab:active{cursor:grabbing}
-@media(max-width:760px){nav a:not(:first-child):not(:last-child){display:none}.bar{grid-template-columns:1fr;justify-items:center;text-align:center}.bar strong{font-size:min(12.4vw,64px);text-wrap:balance;max-width:8.2em}.bar p:last-child{display:none}}
+@media(max-width:760px){nav a:not(:first-child):not(:last-child){display:none}.bar{grid-template-columns:1fr;justify-items:center;text-align:center}.bar strong{flex-direction:column;font-size:min(13.4vw,72px)}.bar em{font-size:1.2em;margin:.13em 0 0 .25em}.bar p:last-child{display:none}}
 </style>
 <canvas id="g" aria-hidden="true"></canvas>
 <div id="intro" role="img" aria-label="Lost Tail presents"><svg viewBox="150 50 1410 812" aria-hidden="true"><use href="#ltlogo"/></svg><span aria-hidden="true">presents</span></div>
@@ -63,7 +70,7 @@ nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-b
 <button id="grab" type="button" aria-label="Flick the player at the ball"></button>
 <section id="top" class="see">
   <h1>Flick Cup</h1>
-  <div class="bar"><strong>Football at your fingertips.</strong><p>Pull him back. Let go.</p></div>
+  <div class="bar"><strong>Table football <em>reborn</em></strong><p>Pull him back. Let go.</p></div>
 </section>
 <noscript><style>nav,.bar{opacity:1!important}#top h1{position:static!important;clip-path:none!important;width:auto!important;height:auto!important;font-size:18vw}</style></noscript>
 
