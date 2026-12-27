@@ -117,7 +117,7 @@
     S = tall ? .74 : 1; F.r = F.r0 * S; B.r = B.r0 * S; if (F.o) { F.o.scale.setScalar(S); B.o.scale.setScalar(S); }
     const c = maskCv.getContext('2d'), W = maskCv.width, H = maskCv.height; c.setTransform(1, 0, 0, 1, 0, 0); c.font = '400 200px Anton,Impact,sans-serif'; const wF = c.measureText('FLICK').width / 200, wC = c.measureText('CUP').width / 200, CAP = .86;
     let em, words;
-    if (tall) { em = Math.min(view.w * .86, 3.4) / wF; const x = -wF * em / 2, y = -view.h * .5 + view.h * .15 + em * CAP; words = [['FLICK', x, y], ['CUP', x, y + em * .98]];
+    if (tall) { em = Math.min(view.w * .8, 3.4) / wF; const x = -wF * em / 2, y = -view.h * .5 + view.h * .15 + em * CAP; words = [['FLICK', x, y], ['CUP', x, y + em * .98]];
       const px = x + wC * em + (wF - wC) * em / 2 + .06; [F.hx, F.hz] = world(px, y + em * .84); [B.hx, B.hz] = world(px - .95, y + em * 1.42); }
     else { const gap = 2.12 * F.r; em = Math.min((view.w * .88 - gap) / (wF + wC), view.h * .5); const tot = (wF + wC) * em + gap, y = em * CAP / 2 - view.h * .07, x = -tot / 2; words = [['FLICK', x, y], ['CUP', x + wF * em + gap, y]];
       const px = x + wF * em + gap / 2; [F.hx, F.hz] = world(px, y - F.r * .42); [B.hx, B.hz] = world(px + .82, y + .46); }

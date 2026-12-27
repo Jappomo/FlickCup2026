@@ -44,15 +44,15 @@ nav{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:c
 nav a{text-decoration:none;padding:13px 0}nav a:hover{color:var(--gold)}
 nav a:first-child{margin-right:auto;padding:6px 0}nav svg{width:86px;height:50px;fill:var(--cream);display:block}
 #top{height:100vh;height:100svh;min-height:480px;padding-block:0 clamp(26px,4.5vh,48px);display:flex;align-items:flex-end;pointer-events:none}
-#top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,18,4,.5),transparent 20%,transparent 72%,rgba(8,18,4,.72));opacity:0;transition:opacity 1s}.on #top::before{opacity:1}
+#top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,18,4,.5),transparent 20%,transparent 58%,rgba(9,20,5,.34) 82%,rgba(9,20,5,.7));opacity:0;transition:opacity 1s}.on #top::before{opacity:1}
 #top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .flat #top h1{position:absolute;inset:0;width:auto;height:auto;clip-path:none;display:grid;place-items:center;font-size:18vw;text-align:center}
-.bar{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;font-size:clamp(17px,1.35vw,20px);line-height:1.35;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.bar p{max-width:28ch;text-wrap:balance}.bar a{pointer-events:auto;text-shadow:0 2px 0 rgba(60,0,0,.55)}.bar p:last-child{justify-self:end;text-align:right;transition:opacity .5s}.played .bar p:last-child{opacity:0}.flat .bar p:last-child{display:none}
+.bar{width:100%;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:20px;align-items:end;font-size:clamp(17px,1.35vw,20px);line-height:1.35;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.bar p{max-width:28ch;text-wrap:balance}.bar strong{font:400 clamp(32px,4.4vw,68px)/1 var(--d);text-transform:uppercase;text-shadow:0 .04em 0 rgba(10,20,4,.7)}.bar p:last-child{padding-bottom:6px;transition:opacity .5s}.played .bar p:last-child{opacity:0}.flat .bar p:last-child{display:none}
 nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-bezier(.2,.9,.25,1)}nav{translate:0 -14px}.on nav,.on .bar{opacity:1;translate:none}
 #grab{position:fixed;z-index:5;left:0;top:0;padding:0;border:0;background:none;border-radius:40%;cursor:grab;touch-action:none;visibility:hidden}
 #grab:active{cursor:grabbing}
-@media(max-width:760px){nav a:not(:first-child):not(:last-child){display:none}.bar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}.bar p:last-child{display:none}}
+@media(max-width:760px){nav a:not(:first-child):not(:last-child){display:none}.bar{grid-template-columns:1fr;justify-items:center;text-align:center}.bar strong{font-size:min(12.4vw,64px);text-wrap:balance;max-width:8.2em}.bar p:last-child{display:none}}
 </style>
 <canvas id="g" aria-hidden="true"></canvas>
 <div id="intro" role="img" aria-label="Lost Tail presents"><svg viewBox="150 50 1410 812" aria-hidden="true"><use href="#ltlogo"/></svg><span aria-hidden="true">presents</span></div>
@@ -63,13 +63,14 @@ nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-b
 <button id="grab" type="button" aria-label="Flick the player at the ball"></button>
 <section id="top" class="see">
   <h1>Flick Cup</h1>
-  <div class="bar"><p>Table football, reborn.</p><a class="foil" href="#join">Coming to Steam in 2027</a><p>Pull him back. Let go.</p></div>
+  <div class="bar"><strong>Football at your fingertips.</strong><p>Pull him back. Let go.</p></div>
 </section>
 <noscript><style>nav,.bar{opacity:1!important}#top h1{position:static!important;clip-path:none!important;width:auto!important;height:auto!important;font-size:18vw}</style></noscript>
 
 <!-- 3. Roadmap, painted on the pitch -->
 <style>
-#road{background:linear-gradient(transparent,rgba(16,34,10,.8) 180px,rgba(16,34,10,.86))}
+/* starts at the shade the hero ends on, so there is no cut; ends on a painted touchline */
+#road{background:linear-gradient(rgba(9,20,5,.7),rgba(8,17,5,.92) 260px,rgba(8,17,5,.95));border-bottom:9px solid var(--cream)}
 .stops{list-style:none;margin:clamp(70px,8vw,110px) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 18px;position:relative}
 .stops::before{content:"";position:absolute;left:calc(var(--gut)*-1 - 50vw);right:calc(var(--gut)*-1 - 50vw);top:19px;height:7px;background:var(--cream);opacity:.88}
 .stops li{position:relative;padding-top:64px}
@@ -79,7 +80,7 @@ nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-b
 .stops .tape{position:absolute;bottom:calc(100% + 34px);left:-14px;white-space:nowrap}
 .stops time{font:700 19px/1.2 var(--c);color:var(--gold);display:block}
 .stops b{display:block;font:400 clamp(20px,1.75vw,26px)/1.12 var(--d);text-transform:uppercase;margin-top:6px}
-@media(max-width:940px){.stops{grid-template-columns:1fr;gap:34px}.stops::before{left:19px;right:auto;width:7px;height:auto;top:10px;bottom:20px}.stops li{padding:4px 0 0 74px}.stops .now{padding-top:8px}.stops .now i{top:-6px;left:-21px}.stops .tape{position:static;margin:0 0 12px -8px}}
+@media(max-width:940px){.stops{grid-template-columns:1fr;gap:34px}.stops::before{left:19px;right:auto;width:7px;height:auto;top:10px;bottom:20px}.stops{width:min(292px,100%);margin-inline:auto}#road h2{text-align:center}.stops li{padding:4px 0 0 74px}.stops .now{padding-top:8px}.stops .now i{top:0;left:-7.5px;width:60px;height:60px}.stops .tape{position:static;margin:0 0 12px -8px}}
 </style>
 <section id="road" class="see"><div class="in">
   <h2>Road to launch</h2>
@@ -112,13 +113,10 @@ nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-b
 @media(max-width:600px){.check{grid-template-columns:1fr}}
 /* stadium */
 #ground{padding:0;background:var(--wood);overflow:hidden}
-#ground>img{width:100%;height:min(92vh,56vw);min-height:460px;object-fit:cover;object-position:62% 50%}
-#ground h2{font-size:clamp(46px,5vw,84px)}
-#ground>.t{position:absolute;inset:0;padding:clamp(28px,5vw,72px) var(--gut);background:linear-gradient(90deg,rgba(23,13,8,.88),rgba(23,13,8,.3) 46%,transparent 62%)}
+#ground h2{text-align:center;padding:clamp(56px,7vw,104px) var(--gut) clamp(30px,4vw,56px);font-size:clamp(46px,6.6vw,100px)}
+#ground picture img{width:100%;height:auto}
 .tiers{list-style:none;margin:0;padding:18px var(--gut) clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;overflow-x:auto;background:var(--wood);position:relative}
 .tiers img{width:100%;aspect-ratio:42/25;object-fit:cover;border:5px solid var(--cream);border-radius:3px}
-@media(max-width:700px){#ground>img{height:300px;min-height:0}#ground h2{font-size:clamp(46px,5vw,84px)}
-#ground>.t{position:static;background:none;padding-bottom:26px}}
 /* album */
 #album{background:var(--navy) url(img/navy.jpg);overflow:hidden}
 #album .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(30px,5vw,80px);align-items:center}
@@ -135,8 +133,8 @@ nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-b
   </div>
 </section>
 <section id="ground">
-  <img src="img/stadium.webp" alt="A model stadium with mixed stands on a wooden table in a living room" loading="lazy">
-  <div class="t"><h2>Your table.<br>Your stadium.</h2></div>
+  <h2>Your table. Your stadium.</h2>
+  <picture><source media="(max-width:700px)" srcset="img/stadium-m.webp"><img src="img/stadium.webp" alt="A model stadium with five different kinds of stand around the pitch" loading="lazy"></picture>
   <ul class="tiers" tabindex="0" aria-label="The five stand tiers"><li><img src="img/tier1.webp" alt="Tier 1, wooden steps" loading="lazy"></li><li><img src="img/tier2.webp" alt="Tier 2, painted wall" loading="lazy"></li><li><img src="img/tier3.webp" alt="Tier 3, steel roof" loading="lazy"></li><li><img src="img/tier4.webp" alt="Tier 4, curved skin" loading="lazy"></li><li><img src="img/tier5.webp" alt="Tier 5, arena" loading="lazy"></li></ul>
 </section>
 <section id="album"><div class="in">
@@ -163,14 +161,17 @@ nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-b
 <section id="screens" aria-label="Screenshots">
   <header><h2>See it in action</h2><div class="arr"><button id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></header>
   <div id="car" tabindex="0" role="group" aria-label="Pictures from the game">
-    <figure><img src="img/shot-match.webp" alt="A match: number 9 about to curl the ball, score 2 to 1" loading="lazy"></figure>
+    <figure><img src="img/shot-play.webp" alt="A match in progress, red to play, score 2 to 1" loading="lazy"></figure>
+    <figure><img src="img/shot-flick.webp" alt="Close-up of a red player about to hit the ball" loading="lazy"></figure>
     <figure><img src="img/shot-goal.webp" alt="Goal screen: number 9, striker, 73rd minute" loading="lazy"></figure>
+    <figure><img src="img/shot-crowd.webp" alt="The cardboard crowd, arms up and scarves out" loading="lazy"></figure>
     <figure><img src="img/shot-ground.webp" alt="The Ground: choosing a tier for the east stand" loading="lazy"></figure>
+    <figure><img src="img/shot-low.webp" alt="Behind the red player and the ball, the keeper waiting ahead" loading="lazy"></figure>
     <figure><img src="img/shot-tactics.webp" alt="Tactics: squad list, formation and Moment chart" loading="lazy"></figure>
-    <figure><img src="img/shot-pitch.webp" alt="The whole pitch on the wooden table from behind the goal" loading="lazy"></figure>
     <figure><img src="img/shot-album.webp" alt="Album page with two of six stadium cards found" loading="lazy"></figure>
+    <figure><img src="img/shot-pitch.webp" alt="The whole pitch from behind the goal" loading="lazy"></figure>
     <figure><img src="img/shot-season.webp" alt="Season map: The West, The North and The Final" loading="lazy"></figure>
-    <figure><img src="img/shot-bench.webp" alt="A hobby workbench with a globe, radio, paints, album and a half-built stand" loading="lazy"></figure>
+    <figure><img src="img/shot-line.webp" alt="Players across the pitch, seen from the corner of the box" loading="lazy"></figure>
   </div>
   <div id="dots"></div>
 </section>
@@ -189,7 +190,7 @@ footer svg{width:130px;fill:currentColor;display:block}
 </style>
 <section id="join" class="see"><div>
   <h2>Play it first</h2>
-  <form id="nl" novalidate><input id="nl-mail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" required><button class="foil">Join the beta</button><output id="nl-msg"></output></form>
+  <form id="nl" novalidate><input id="nl-mail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" required><button class="foil">Join the closed beta</button><output id="nl-msg"></output></form>
 </div></section>
 <footer><svg viewBox="150 50 1410 812" role="img" aria-label="Lost Tail"><use href="#ltlogo"/></svg><p>Made by Lost Tail Games</p></footer>
 
