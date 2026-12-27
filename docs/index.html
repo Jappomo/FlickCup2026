@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flick Cup</title>
+<meta name="claude:search" content="Website for Flick Cup, a turn-based table football video game by Lost Tail Games. It opens with the studio logo over dark grass, then the title appears painted into a moving 3D pitch where visitors pull back and flick a player at the ball. Below: the road to launch, the game in four pictures, a checklist of what is in and what is left, the stadium builder, the sticker album, a screenshot carousel and a beta sign-up form. Retro tabletop look: felt green, cream card, red, navy and masking tape.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* palette from the game (cards-and-pack) */
+:root{color-scheme:dark;--cream:#EEE5D0;--ink:#1b1713;--red:#AA2622;--navy:#152F53;--gold:#F4B83E;--wood:#170d08;--felt:#1d3414;--lt:#252423;
+--d:Anton,Impact,'Arial Narrow',sans-serif;--c:'Barlow Condensed','Arial Narrow',sans-serif;--m:'Permanent Marker',cursive;--gut:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--felt)}
+body{margin:0;color:var(--cream);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,7.6vw,112px);line-height:1}h3{font-size:clamp(26px,2.8vw,36px)}
+p{margin:0;max-width:56ch}img{display:block;max-width:100%}a{color:inherit}
+section{position:relative;padding:clamp(72px,10vw,140px) var(--gut)}
+.in{max-width:1240px;margin:0 auto}
+.tape{display:inline-block;font:20px/1 var(--m);text-transform:uppercase;padding:13px 22px 12px;color:var(--ink);background:url(img/tape.webp) 0 0/100% 100%;transform:rotate(-2deg)}
+.tape.y{background-image:url(img/tape-yellow.webp)}.tape.r{background-image:url(img/tape-red.webp);color:var(--cream)}
+.foil{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 38px;border:0;cursor:pointer;color:var(--cream);font:21px/1 var(--d);text-transform:uppercase;text-decoration:none;white-space:nowrap;background:url(img/foil.webp) 0 0/100% 100%;text-shadow:0 2px 0 rgba(60,0,0,.55);transition:transform .15s}
+.foil:hover{transform:translateY(-3px) rotate(-1deg)}.foil:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. The opening: Lost Tail presents, then Flick Cup painted in the grass (the show runs in pitch.js) -->
+<style>
+#g{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;background:#0b140b}
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:clamp(18px,3.4vh,34px);color:#F2EDE0;visibility:hidden;cursor:pointer}
+.show #intro{visibility:visible}
+#intro svg{width:min(62vw,470px);fill:currentColor;display:block;animation:lt 1.5s cubic-bezier(.2,.8,.2,1) .15s both}
+#intro span{font:clamp(18px,2vw,24px)/1 'Special Elite','Courier New',monospace;animation:lt 1.1s ease .9s both}
+@keyframes lt{from{opacity:0;transform:translateY(10px)}}
+.gone #intro{pointer-events:none;visibility:hidden;transition:visibility 0s .7s}
+.gone #intro>*{opacity:0;translate:70px 0;filter:blur(5px);transition:opacity .5s,translate .7s cubic-bezier(.5,0,.9,.4),filter .5s}
+.gone #intro span{transition-delay:.06s}
+nav{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);padding:20px var(--gut);font:700 19px/1 var(--c);text-shadow:0 1px 6px rgba(0,0,0,.7)}
+nav a{text-decoration:none;padding:13px 0}nav a:hover{color:var(--gold)}
+nav a:first-child{margin-right:auto;padding:6px 0}nav svg{width:86px;height:50px;fill:var(--cream);display:block}
+#top{height:100vh;height:100svh;min-height:480px;padding-block:0 clamp(26px,4.5vh,48px);display:flex;align-items:flex-end;pointer-events:none}
+#top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,18,4,.5),transparent 20%,transparent 72%,rgba(8,18,4,.72));opacity:0;transition:opacity 1s}.on #top::before{opacity:1}
+#top h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.flat #top h1{position:absolute;inset:0;width:auto;height:auto;clip-path:none;display:grid;place-items:center;font-size:18vw;text-align:center}
+.bar{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;font-size:clamp(17px,1.35vw,20px);line-height:1.35;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.bar p{max-width:28ch;text-wrap:balance}.bar a{pointer-events:auto;text-shadow:0 2px 0 rgba(60,0,0,.55)}.bar p:last-child{justify-self:end;text-align:right;transition:opacity .5s}.played .bar p:last-child{opacity:0}.flat .bar p:last-child{display:none}
+nav,.bar{opacity:0;translate:0 14px;transition:opacity .8s,translate .8s cubic-bezier(.2,.9,.25,1)}nav{translate:0 -14px}.on nav,.on .bar{opacity:1;translate:none}
+#grab{position:fixed;z-index:5;left:0;top:0;padding:0;border:0;background:none;border-radius:40%;cursor:grab;touch-action:none;visibility:hidden}
+#grab:active{cursor:grabbing}
+@media(max-width:760px){nav a:not(:first-child):not(:last-child){display:none}.bar{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}.bar p:last-child{display:none}}
+</style>
+<canvas id="g" aria-hidden="true"></canvas>
+<div id="intro" role="img" aria-label="Lost Tail presents"><svg viewBox="150 50 1410 812" aria-hidden="true"><use href="#ltlogo"/></svg><span aria-hidden="true">presents</span></div>
+<nav aria-label="Main">
+  <a href="#top" aria-label="Lost Tail Games, back to top"><svg viewBox="150 50 1410 812" aria-hidden="true"><use href="#ltlogo"/></svg></a>
+  <a href="#road">Roadmap</a><a href="#play">The game</a><a href="#screens">Screens</a><a href="#join">Join the beta</a>
+</nav>
+<button id="grab" type="button" aria-label="Flick the player at the ball"></button>
+<section id="top" class="see">
+  <h1>Flick Cup</h1>
+  <div class="bar"><p>Table football, reborn.</p><a class="foil" href="#join">Coming to Steam in 2027</a><p>Pull him back. Let go.</p></div>
+</section>
+<noscript><style>nav,.bar{opacity:1!important}#top h1{position:static!important;clip-path:none!important;width:auto!important;height:auto!important;font-size:18vw}</style></noscript>
+
+<!-- 3. Roadmap, painted on the pitch -->
+<style>
+#road{background:linear-gradient(transparent,rgba(16,34,10,.8) 180px,rgba(16,34,10,.86))}
+.stops{list-style:none;margin:clamp(70px,8vw,110px) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 18px;position:relative}
+.stops::before{content:"";position:absolute;left:calc(var(--gut)*-1 - 50vw);right:calc(var(--gut)*-1 - 50vw);top:19px;height:7px;background:var(--cream);opacity:.88}
+.stops li{position:relative;padding-top:64px}
+.stops i{position:absolute;top:0;left:0;width:45px;height:45px;border-radius:50%;border:7px solid var(--cream);background:#24441a}
+.stops .done i{background:var(--cream)}
+.stops .now i{top:-18px;left:-16px;width:76px;height:76px;border:0;background:url(img/ball.webp) center/100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))}
+.stops .tape{position:absolute;bottom:calc(100% + 34px);left:-14px;white-space:nowrap}
+.stops time{font:700 19px/1.2 var(--c);color:var(--gold);display:block}
+.stops b{display:block;font:400 clamp(20px,1.75vw,26px)/1.12 var(--d);text-transform:uppercase;margin-top:6px}
+@media(max-width:940px){.stops{grid-template-columns:1fr;gap:34px}.stops::before{left:19px;right:auto;width:7px;height:auto;top:10px;bottom:20px}.stops li{padding:4px 0 0 74px}.stops .now{padding-top:8px}.stops .now i{top:-6px;left:-21px}.stops .tape{position:static;margin:0 0 12px -8px}}
+</style>
+<section id="road" class="see"><div class="in">
+  <h2>Road to launch</h2>
+  <!-- move class "now" (and the tape) to the next stop as the project moves on -->
+  <ol class="stops">
+    <li class="done"><i></i><time datetime="2026-11">November</time><b>Core gameplay</b></li>
+    <li class="now"><i></i><span class="tape y">We are here</span><time datetime="2026-12">December</time><b>Feature complete</b></li>
+    <li><i></i><time datetime="2027-01">January</time><b>Closed beta playtest</b></li>
+    <li><i></i><time datetime="2027-02">February</time><b>Content lock</b></li>
+    <li><i></i><time datetime="2027-03">March</time><b>Overall polish</b></li>
+    <li><i></i><time datetime="2027">2027</time><b>Steam launch</b></li>
+    <li><i></i><time>After launch</time><b>New content, console launch</b></li>
+  </ol>
+</div></section>
+
+<!-- 4. The game: four words, then what is in and what is left -->
+<style>
+#play{padding:0;background:#EEE5D0 url(img/stock.jpg);color:var(--navy)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.four figure{position:relative;margin:0;overflow:hidden;height:min(84vh,44vw);min-height:420px}
+.four img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}.four figure:hover img{scale:1.05}
+.four figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,rgba(16,8,3,.82))}
+.four h2{position:absolute;z-index:1;left:clamp(14px,1.8vw,30px);bottom:clamp(14px,1.8vw,28px);color:var(--cream);font-size:clamp(40px,5.7vw,92px)}
+.check{max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,120px) 0;width:calc(100% - var(--gut)*2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(30px,6vw,100px)}
+.check h3{font-size:clamp(30px,3.5vw,50px)}.check div+div h3{color:var(--red)}
+.check ul{list-style:none;margin:22px 0 0;padding:0;font:700 clamp(23px,2.1vw,30px)/1.15 var(--c);color:var(--ink)}
+.check li{display:flex;align-items:center;gap:18px;padding:13px 0;border-top:2px solid rgba(21,47,83,.22)}
+.check svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--navy);stroke-width:3;overflow:visible}.check svg path{stroke:var(--red);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.four figure{height:62vw;min-height:0}.four h2{font-size:11.5vw}}
+@media(max-width:600px){.check{grid-template-columns:1fr}}
+/* stadium */
+#ground{padding:0;background:var(--wood);overflow:hidden}
+#ground>img{width:100%;height:min(92vh,56vw);min-height:460px;object-fit:cover;object-position:62% 50%}
+#ground h2{font-size:clamp(46px,5vw,84px)}
+#ground>.t{position:absolute;inset:0;padding:clamp(28px,5vw,72px) var(--gut);background:linear-gradient(90deg,rgba(23,13,8,.88),rgba(23,13,8,.3) 46%,transparent 62%)}
+.tiers{list-style:none;margin:0;padding:18px var(--gut) clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:14px;overflow-x:auto;background:var(--wood);position:relative}
+.tiers img{width:100%;aspect-ratio:42/25;object-fit:cover;border:5px solid var(--cream);border-radius:3px}
+@media(max-width:700px){#ground>img{height:300px;min-height:0}#ground h2{font-size:clamp(46px,5vw,84px)}
+#ground>.t{position:static;background:none;padding-bottom:26px}}
+/* album */
+#album{background:var(--navy) url(img/navy.jpg);overflow:hidden}
+#album .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(30px,5vw,80px);align-items:center}
+.fan{display:flex;justify-content:center;padding:20px 0 30px}
+.fan img{width:31%;flex:none;margin:0 -6.5%;border-radius:4%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));rotate:var(--r);translate:0 var(--y);transition:translate .3s cubic-bezier(.2,.9,.25,1),rotate .3s;}
+.fan img:hover{translate:0 calc(var(--y) - 26px);rotate:0deg;z-index:2}
+@media(max-width:860px){#album .in{grid-template-columns:1fr}}
+</style>
+<section id="play" aria-label="The game">
+  <div class="four"><figure><img src="img/p-flick.webp" alt="A red player about to hit the ball" loading="lazy"><h2>Flick it.</h2></figure><figure><img src="img/p-keep.webp" alt="A red player on the ball with blue players ahead" loading="lazy"><h2>Keep it.</h2></figure><figure><img src="img/p-block.webp" alt="The keeper diving on his rod" loading="lazy"><h2>Block it.</h2></figure><figure><img src="img/p-win.webp" alt="A gold trophy in the corner of the stadium" loading="lazy"><h2>Win it.</h2></figure></div>
+  <div class="check">
+    <div><h3>In the game today</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="m6 12 5 6L23 1"/></svg>15 clubs to beat</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="m6 12 5 6L23 1"/></svg>2 players, 1 screen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="m6 12 5 6L23 1"/></svg>Online friendlies</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="m6 12 5 6L23 1"/></svg>Online tournaments</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="m6 12 5 6L23 1"/></svg>Training ground</li></ul></div>
+    <div><h3>Left for feature complete</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>Cup mode</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>Walkouts and line-ups</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>Goal replays</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>Turn timers</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>Card swaps</li></ul></div>
+  </div>
+</section>
+<section id="ground">
+  <img src="img/stadium.webp" alt="A model stadium with mixed stands on a wooden table in a living room" loading="lazy">
+  <div class="t"><h2>Your table.<br>Your stadium.</h2></div>
+  <ul class="tiers" tabindex="0" aria-label="The five stand tiers"><li><img src="img/tier1.webp" alt="Tier 1, wooden steps" loading="lazy"></li><li><img src="img/tier2.webp" alt="Tier 2, painted wall" loading="lazy"></li><li><img src="img/tier3.webp" alt="Tier 3, steel roof" loading="lazy"></li><li><img src="img/tier4.webp" alt="Tier 4, curved skin" loading="lazy"></li><li><img src="img/tier5.webp" alt="Tier 5, arena" loading="lazy"></li></ul>
+</section>
+<section id="album"><div class="in">
+  <h2>Rip packs.<br>Fill the album.</h2>
+  <div class="fan"><img src="img/card40.webp" alt="Card 40, The Corner-Flag Dance" style="--r:-11deg;--y:26px" loading="lazy"><img src="img/card63.webp" alt="Card 63, Counter in Three Flicks" style="--r:-5deg;--y:5px" loading="lazy"><img src="img/card14.webp" alt="Card 14, Golden Final Ball" style="--r:0deg;--y:0px" loading="lazy"><img src="img/card29.webp" alt="Card 29, The Great Bowl" style="--r:5deg;--y:5px" loading="lazy"><img src="img/card50.webp" alt="Card 50, Cleared to the Moon" style="--r:11deg;--y:26px" loading="lazy"></div>
+</div></section>
+
+<!-- 5. Screens -->
+<style>
+#screens{background:var(--wood);padding-inline:0}
+#screens header{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:0 var(--gut);max-width:calc(1240px + var(--gut)*2);margin:0 auto 34px}
+.arr{display:flex;gap:12px}
+.arr button{width:56px;height:52px;border:0;border-radius:4px;cursor:pointer;background:linear-gradient(#fffaf0,#e3dac6);box-shadow:0 4px 0 #a99e86;color:var(--ink);display:grid;place-items:center}
+.arr button:active{transform:translateY(3px);box-shadow:0 1px 0 #a99e86}.arr button:disabled{opacity:.35;cursor:default}
+.arr svg{width:22px;fill:none;stroke:currentColor;stroke-width:3.4}
+#car{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(9vw,calc(50vw - 540px)) 14px;scrollbar-width:none}
+#car::-webkit-scrollbar{display:none}
+#car figure{flex:none;width:min(82vw,1080px);margin:0;scroll-snap-align:center}
+#car img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#2a1a10}
+#dots{display:flex;justify-content:center;gap:2px;margin-top:16px}
+#dots button{width:30px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+#dots button::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--cream)}#dots [aria-current=true]::before{background:var(--red);box-shadow:0 0 0 2px var(--cream);border-color:var(--red)}
+</style>
+<section id="screens" aria-label="Screenshots">
+  <header><h2>See it in action</h2><div class="arr"><button id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></header>
+  <div id="car" tabindex="0" role="group" aria-label="Pictures from the game">
+    <figure><img src="img/shot-match.webp" alt="A match: number 9 about to curl the ball, score 2 to 1" loading="lazy"></figure>
+    <figure><img src="img/shot-goal.webp" alt="Goal screen: number 9, striker, 73rd minute" loading="lazy"></figure>
+    <figure><img src="img/shot-ground.webp" alt="The Ground: choosing a tier for the east stand" loading="lazy"></figure>
+    <figure><img src="img/shot-tactics.webp" alt="Tactics: squad list, formation and Moment chart" loading="lazy"></figure>
+    <figure><img src="img/shot-pitch.webp" alt="The whole pitch on the wooden table from behind the goal" loading="lazy"></figure>
+    <figure><img src="img/shot-album.webp" alt="Album page with two of six stadium cards found" loading="lazy"></figure>
+    <figure><img src="img/shot-season.webp" alt="Season map: The West, The North and The Final" loading="lazy"></figure>
+    <figure><img src="img/shot-bench.webp" alt="A hobby workbench with a globe, radio, paints, album and a half-built stand" loading="lazy"></figure>
+  </div>
+  <div id="dots"></div>
+</section>
+
+<!-- 6. Sign-up, back on the grass -->
+<style>
+#join{min-height:88vh;display:grid;place-items:center;text-align:center;background:linear-gradient(var(--wood),rgba(16,34,10,.55) 200px,rgba(16,34,10,.35))}
+#join h2{font-size:clamp(48px,9vw,130px);transform:skewX(-6deg);text-shadow:0 .04em 0 rgba(30,12,4,.8)}
+#join h2{margin-bottom:36px}
+#nl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:620px;margin:0 auto}
+#nl input{flex:1 1 260px;min-height:58px;padding:0 20px;border:0;border-radius:3px;background:#EEE5D0 url(img/stock.jpg);color:var(--ink);font:500 18px Barlow,sans-serif}
+#nl input::placeholder{color:#6a5f4c}
+#nl output{flex:1 0 100%;min-height:1.6em;font-weight:600}
+footer{background:var(--lt);color:#F2EDE0;padding:44px var(--gut);display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer svg{width:130px;fill:currentColor;display:block}
+</style>
+<section id="join" class="see"><div>
+  <h2>Play it first</h2>
+  <form id="nl" novalidate><input id="nl-mail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address" required><button class="foil">Join the beta</button><output id="nl-msg"></output></form>
+</div></section>
+<footer><svg viewBox="150 50 1410 812" role="img" aria-label="Lost Tail"><use href="#ltlogo"/></svg><p>Made by Lost Tail Games</p></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ltlogo"><path fill-rule="evenodd" d="M437.50,854.96C437.50,854.67 438.04,852.81 438.69,850.84C443.55,836.19 446.73,824.75 448.00,817.41C449.99,805.85 450.58,801.76 451.24,794.79C452.12,785.55 452.20,776.93 451.50,767.47C449.44,740.00 443.04,715.45 428.17,678.05C425.27,670.74 421.79,662.42 420.45,659.57C417.56,653.41 419.44,653.63 404.00,657.63C385.02,662.54 373.31,664.53 356.17,665.74C343.02,666.68 336.37,666.68 326.00,665.76C300.51,663.50 280.08,656.70 265.03,645.47C261.27,642.67 256.00,637.49 256.00,636.59C256.00,635.76 257.13,635.18 264.50,632.26C268.49,630.68 274.45,628.25 277.75,626.86C284.84,623.88 295.13,619.80 308.25,614.77C313.48,612.77 323.15,609.04 329.75,606.50C353.77,597.24 400.51,581.46 432.75,571.74C436.05,570.75 441.23,569.19 444.25,568.28C447.27,567.37 454.36,565.34 460.00,563.78C465.64,562.21 475.76,559.38 482.50,557.49C500.92,552.32 536.09,543.31 549.00,540.46C550.24,540.19 555.08,539.09 559.75,538.03C567.08,536.36 587.80,532.18 597.25,530.47C598.90,530.17 601.26,529.72 602.50,529.47C613.54,527.26 622.00,526.11 622.01,526.81C622.01,527.32 620.07,533.98 617.73,541.50C616.83,544.39 615.03,550.69 613.74,555.50C612.45,560.31 610.54,567.29 609.50,571.00C608.47,574.71 606.89,580.45 606.00,583.75C602.75,595.83 599.90,605.26 599.33,605.81C599.01,606.11 593.12,607.51 586.25,608.91C566.55,612.92 565.04,613.27 541.00,619.32C518.65,624.95 508.86,627.57 506.62,628.51C506.01,628.77 505.50,629.32 505.50,629.75C505.50,630.17 507.33,634.17 509.57,638.63C520.41,660.24 533.90,690.71 539.86,707.00C550.10,735.01 554.97,758.92 554.99,781.26C555.00,793.57 553.72,803.93 551.09,812.74C550.30,815.38 550.00,815.80 548.47,816.34C547.53,816.68 538.76,819.56 529.00,822.76C504.80,830.67 481.39,839.04 460.75,847.14C446.78,852.63 439.07,855.50 438.29,855.50C437.86,855.50 437.50,855.26 437.50,854.96ZM1429.74,836.85C1423.40,834.45 1420.17,831.31 1416.76,824.25C1414.06,818.65 1413.12,814.83 1412.50,806.94C1411.60,795.34 1412.25,769.55 1413.47,768.33C1413.81,767.99 1414.98,768.93 1416.99,771.11C1418.64,772.92 1426.02,779.81 1433.37,786.43C1447.35,799.00 1449.61,801.31 1452.94,806.47C1455.99,811.19 1457.13,814.59 1457.16,819.05C1457.18,822.40 1456.97,823.29 1455.39,826.63C1453.18,831.28 1450.66,833.87 1446.20,836.06C1443.09,837.60 1442.32,837.76 1437.76,837.87C1433.56,837.97 1432.26,837.81 1429.74,836.85ZM1171.50,823.48C1135.52,821.58 1098.19,816.44 1050.75,806.83C1039.54,804.56 1038.11,804.15 1037.81,803.11C1036.74,799.37 1035.53,790.60 1033.49,771.75C1032.99,767.14 1030.68,747.67 1029.51,738.25C1028.71,731.82 1025.06,700.69 1024.50,695.50C1023.50,686.28 1021.49,668.20 1021.00,664.00C1020.31,658.13 1017.59,631.51 1017.00,624.78C1016.73,621.74 1016.27,616.89 1015.98,614.00C1014.95,603.66 1012.36,570.69 1011.45,556.34C1011.01,549.31 1011.00,546.80 1011.43,546.37C1012.15,545.65 1014.12,546.04 1031.00,550.24C1047.53,554.35 1062.26,558.74 1080.25,564.91C1099.50,571.52 1109.57,575.38 1110.59,576.55C1111.09,577.14 1111.55,578.84 1111.74,580.88C1111.91,582.73 1112.25,585.83 1112.49,587.75C1113.32,594.47 1114.47,604.39 1115.48,613.50C1115.76,616.11 1116.35,621.06 1116.78,624.50C1117.20,627.94 1117.76,632.66 1118.02,635.00C1118.27,637.34 1118.72,641.05 1119.01,643.25C1119.30,645.45 1119.75,649.05 1120.01,651.25C1120.27,653.45 1120.72,657.05 1121.01,659.25C1121.30,661.45 1121.75,664.94 1122.00,667.00C1124.04,683.56 1125.69,695.38 1128.25,711.75C1129.19,717.80 1130.43,725.90 1130.99,729.75C1133.01,743.54 1133.19,744.54 1133.82,745.06C1134.60,745.70 1138.81,746.25 1150.60,747.24C1176.85,749.46 1213.06,746.74 1253.75,739.49C1258.42,738.66 1264.33,737.53 1266.88,736.99C1269.42,736.44 1273.69,735.53 1276.38,734.96C1279.06,734.38 1286.68,732.58 1293.32,730.96C1305.48,727.98 1308.00,727.56 1308.00,728.52C1308.00,730.29 1295.08,747.47 1286.40,757.25C1277.15,767.66 1260.95,782.98 1247.32,794.19C1229.12,809.16 1212.81,818.81 1199.25,822.62C1195.03,823.81 1184.14,824.14 1171.50,823.48ZM571.79,808.62C570.88,807.71 572.46,798.83 577.06,779.00C578.43,773.09 579.86,766.90 580.25,765.25C582.66,754.84 590.02,724.98 592.51,715.50C598.08,694.31 601.34,682.23 604.32,671.75C606.12,665.42 608.33,657.55 609.25,654.25C612.31,643.16 619.55,618.32 621.99,610.50C623.32,606.24 625.58,598.92 627.00,594.25C632.71,575.42 635.34,567.39 644.73,540.00C648.41,529.28 651.55,521.08 652.19,520.55C653.50,519.47 679.11,516.78 703.50,515.18C725.95,513.69 769.45,514.01 793.40,515.84C797.45,516.14 797.57,516.19 798.22,517.70C798.59,518.55 800.51,522.96 802.49,527.50C804.47,532.04 807.29,538.79 808.76,542.50C810.23,546.21 814.50,556.79 818.25,566.00C821.99,575.21 828.77,592.09 833.31,603.50C837.85,614.91 842.44,626.39 843.51,629.00C845.75,634.47 855.88,660.20 858.28,666.50C859.17,668.84 861.63,675.25 863.75,680.75C865.86,686.25 869.05,694.69 870.82,699.50C872.60,704.31 875.08,710.84 876.33,714.00C879.71,722.51 888.32,745.44 890.51,751.75C891.56,754.77 893.70,760.74 895.26,765.00C901.25,781.38 901.27,781.43 900.72,781.98C900.22,782.48 892.13,781.97 877.25,780.50C860.47,778.85 838.07,777.58 814.75,776.96C800.12,776.56 793.08,776.20 792.71,775.82C792.41,775.50 791.44,772.89 790.54,770.00C785.76,754.50 781.84,743.17 781.00,742.45C779.96,741.55 777.60,741.32 760.49,740.46C741.69,739.51 717.85,740.89 694.04,744.29C683.96,745.73 681.59,746.21 680.83,746.97C680.53,747.27 679.24,752.74 677.97,759.13C674.13,778.41 672.90,783.71 672.05,784.55C671.58,785.02 668.55,785.90 664.75,786.66C631.51,793.32 602.10,800.17 585.00,805.24C575.55,808.05 572.10,808.93 571.79,808.62ZM1003.25,798.25C995.33,796.84 971.33,792.94 961.75,791.50C957.90,790.92 951.38,789.90 947.25,789.24C943.12,788.58 937.39,787.69 934.50,787.26C925.51,785.92 923.05,785.41 922.52,784.78C922.01,784.16 915.35,757.57 911.50,740.75C910.36,735.80 909.01,729.95 908.49,727.75C907.27,722.55 906.00,716.51 902.97,701.50C901.61,694.76 899.73,685.65 898.80,681.25C892.15,649.88 890.22,640.32 885.76,616.50C885.32,614.16 883.95,607.08 882.71,600.75C878.72,580.30 878.28,577.88 874.50,555.00C870.96,533.59 869.32,522.95 869.28,521.25L869.25,519.75L874.25,519.85C877.00,519.91 881.50,520.20 884.25,520.50C887.00,520.80 891.27,521.27 893.75,521.54C900.30,522.25 918.43,524.75 930.00,526.53C944.82,528.81 974.89,534.65 977.00,535.66C978.41,536.33 978.13,533.99 979.75,559.00C980.55,571.41 981.86,586.20 983.24,598.50C983.66,602.21 984.57,610.42 985.27,616.75C987.31,635.24 988.44,644.12 993.00,677.00C993.51,680.71 994.41,687.24 995.00,691.50C995.58,695.76 996.51,702.17 997.06,705.75C997.61,709.33 998.40,714.50 998.82,717.25C999.69,722.98 1001.56,734.89 1003.02,744.00C1004.67,754.29 1007.16,767.87 1011.50,790.21C1012.35,794.59 1012.93,798.47 1012.79,798.83C1012.45,799.72 1010.99,799.63 1003.25,798.25ZM1360.17,788.51C1355.22,787.46 1349.94,783.28 1347.64,778.57C1345.70,774.60 1345.41,767.42 1346.97,761.71C1348.67,755.49 1354.01,746.40 1361.33,737.25C1366.36,730.96 1366.64,730.71 1367.72,731.79C1369.15,733.22 1375.96,747.51 1377.46,752.23C1380.05,760.37 1380.65,764.04 1380.38,770.17C1379.99,779.18 1377.24,784.36 1371.32,787.22C1368.42,788.63 1363.45,789.20 1360.17,788.51ZM1475.69,772.01C1473.73,771.50 1470.47,770.25 1468.44,769.23C1461.76,765.89 1455.28,758.00 1452.84,750.25C1450.91,744.13 1449.02,732.51 1449.01,726.70C1448.99,717.33 1447.49,711.05 1444.13,706.28C1439.39,699.56 1414.27,684.29 1390.00,673.37C1375.96,667.06 1367.62,664.53 1360.72,664.51C1358.70,664.50 1356.83,664.23 1356.34,663.88C1355.13,662.98 1354.00,656.41 1354.00,650.33C1354.01,644.94 1355.39,638.18 1357.47,633.31C1359.29,629.08 1364.00,622.38 1367.94,618.44C1371.73,614.66 1374.82,612.69 1378.87,611.48L1380.98,610.85L1385.12,614.80C1398.38,627.50 1406.16,632.33 1443.00,650.76C1467.53,663.03 1471.74,664.53 1478.80,663.52C1484.10,662.77 1486.89,661.77 1494.17,658.02C1502.14,653.93 1508.18,651.37 1513.12,650.00C1523.66,647.08 1536.04,650.55 1544.29,658.74C1555.25,669.62 1556.21,684.42 1546.75,696.77C1543.64,700.83 1541.38,702.76 1536.93,705.19C1529.58,709.19 1521.98,710.47 1512.75,709.26C1509.46,708.83 1505.79,708.62 1504.60,708.80C1499.57,709.55 1499.95,714.20 1505.81,723.37C1510.97,731.45 1512.70,737.20 1512.38,745.20C1512.13,751.64 1511.35,754.27 1508.27,759.00C1503.89,765.72 1496.50,770.90 1489.10,772.45C1485.23,773.25 1479.75,773.08 1475.69,772.01ZM1333.25,719.83C1326.01,717.93 1318.33,713.32 1311.56,706.79C1300.90,696.53 1295.34,685.29 1292.23,667.75C1291.39,663.03 1291.25,646.18 1292.00,641.72C1293.61,632.28 1294.27,629.67 1297.82,618.86C1301.85,606.63 1311.10,589.81 1318.94,580.50C1326.26,571.80 1337.11,562.28 1345.75,556.98C1363.27,546.24 1383.46,542.26 1396.20,547.02C1400.45,548.61 1403.42,550.91 1406.84,555.22C1414.49,564.89 1418.50,577.99 1418.49,593.25C1418.48,602.32 1416.86,613.15 1415.48,613.36C1414.15,613.56 1403.33,607.34 1402.67,606.00C1402.33,605.31 1401.37,603.21 1400.54,601.34C1398.41,596.55 1393.92,592.13 1389.50,590.47C1386.81,589.46 1385.35,589.25 1381.00,589.25C1376.45,589.25 1375.23,589.44 1371.82,590.69C1366.82,592.54 1360.14,596.92 1355.22,601.59C1350.91,605.68 1344.25,614.55 1341.76,619.50C1335.30,632.38 1332.07,647.73 1333.43,659.12C1334.88,671.27 1338.35,678.30 1345.57,683.72C1350.95,687.77 1352.59,688.15 1366.00,688.51C1375.77,688.78 1378.11,688.98 1379.88,689.74C1381.04,690.24 1382.00,690.95 1382.00,691.31C1382.00,692.21 1370.82,703.70 1365.83,707.92C1360.41,712.51 1354.15,716.49 1349.25,718.47C1345.97,719.79 1344.40,720.12 1340.50,720.28C1337.55,720.41 1334.80,720.23 1333.25,719.83ZM1268.72,674.12C1235.78,643.31 1229.95,638.16 1208.75,621.08C1202.45,616.01 1182.31,601.03 1176.25,596.92C1169.42,592.28 1161.01,586.90 1153.50,582.37C1150.34,580.46 1147.22,578.42 1146.58,577.83C1143.01,574.56 1138.65,561.01 1135.77,544.25C1133.03,528.33 1133.04,505.38 1135.78,490.33C1138.38,476.07 1144.72,460.65 1151.82,451.32C1163.09,436.50 1180.43,428.49 1197.14,430.38C1205.10,431.28 1219.30,435.52 1233.29,441.17C1267.91,455.16 1307.51,476.83 1347.09,503.43C1369.29,518.36 1376.50,523.51 1376.50,524.44C1376.50,524.65 1374.64,525.11 1372.38,525.46C1357.91,527.70 1342.50,533.61 1330.03,541.71C1307.80,556.15 1291.86,576.38 1281.14,603.79C1272.06,627.00 1270.91,654.27 1278.03,677.58C1279.58,682.66 1279.73,683.50 1279.12,683.50C1278.92,683.50 1274.24,679.28 1268.72,674.12ZM698.00,680.73C713.08,678.04 724.75,677.29 745.61,677.66C761.88,677.94 763.50,677.90 763.50,677.16C763.50,675.92 755.62,656.54 749.09,641.75C741.24,623.94 740.85,623.09 730.89,601.50C724.24,587.09 724.01,586.77 722.55,589.77C720.08,594.84 709.35,624.59 701.19,649.00C697.48,660.10 691.50,679.71 691.50,680.78C691.50,681.69 692.65,681.68 698.00,680.73ZM211.00,624.26C210.59,624.16 207.55,623.82 204.25,623.49C186.68,621.75 173.44,617.09 165.79,609.94C161.16,605.62 158.73,602.00 156.80,596.52C155.46,592.72 155.29,591.62 155.29,586.50C155.29,580.29 155.89,577.49 158.54,571.43C161.75,564.07 167.03,556.62 177.25,544.99C205.19,513.22 223.10,481.23 234.49,442.75C240.68,421.83 242.60,416.47 247.72,405.78C260.68,378.73 279.24,352.79 303.74,327.50C316.89,313.93 327.51,304.69 338.11,297.61C348.35,290.77 366.37,281.20 367.28,282.12C367.65,282.48 365.92,286.05 361.77,293.50C355.55,304.64 342.56,331.32 339.00,340.27C338.23,342.20 336.53,346.25 335.24,349.27C329.28,363.09 320.48,386.31 316.76,398.00C307.66,426.61 302.91,445.57 298.29,471.75C294.26,494.53 292.46,508.58 292.34,518.25L292.25,524.75L295.65,524.90C301.34,525.15 323.06,522.43 338.50,519.53C341.39,518.99 346.79,517.98 350.50,517.28C354.21,516.59 363.88,514.66 371.98,513.01C380.08,511.35 387.28,510.00 387.98,510.00C388.95,510.01 390.16,511.06 393.15,514.50C400.46,522.92 413.77,534.18 424.88,541.35C427.16,542.82 432.52,545.84 436.80,548.07C441.49,550.52 444.39,552.31 444.12,552.58C443.87,552.83 439.63,554.17 434.71,555.55C388.66,568.48 375.47,572.69 336.25,587.00C328.55,589.81 316.51,594.20 309.50,596.75C302.49,599.30 292.81,602.89 288.00,604.72C283.19,606.55 275.73,609.39 271.42,611.03C258.41,615.99 240.09,622.45 236.56,623.34C234.10,623.95 230.48,624.20 222.50,624.30C216.59,624.37 211.41,624.35 211.00,624.26ZM1505.56,609.74C1500.54,608.34 1494.92,604.67 1487.06,597.67C1484.21,595.13 1484.40,594.56 1489.87,589.18C1495.65,583.48 1500.49,581.01 1506.61,580.63C1517.30,579.97 1524.99,586.33 1525.00,595.86C1525.01,605.53 1515.30,612.47 1505.56,609.74ZM1446.00,554.38C1446.02,550.43 1450.19,535.41 1453.01,529.16C1457.95,518.22 1469.42,505.95 1478.67,501.73C1489.52,496.77 1501.06,498.83 1506.26,506.67C1508.78,510.47 1509.62,513.80 1509.42,519.23C1509.27,523.20 1509.03,524.22 1507.54,527.26C1505.27,531.88 1501.18,535.90 1496.39,538.20C1492.25,540.19 1489.72,540.91 1479.50,543.05C1468.34,545.39 1459.32,548.74 1451.42,553.49C1449.12,554.87 1446.97,556.00 1446.62,556.00C1446.25,556.00 1446.00,555.34 1446.00,554.38ZM1079.25,543.24C1054.71,535.07 1025.87,527.18 1007.00,523.49C1001.48,522.41 1002.00,524.24 1002.00,505.75C1002.00,490.41 1002.26,483.22 1003.53,463.25C1004.12,453.94 1005.24,440.30 1005.99,433.25C1006.26,430.77 1006.71,426.53 1006.99,423.83C1008.05,413.63 1010.61,397.29 1013.50,382.25C1014.08,379.23 1014.73,375.74 1014.95,374.50C1015.17,373.26 1015.89,369.73 1016.54,366.65C1017.19,363.57 1017.57,360.91 1017.39,360.72C1016.00,359.34 960.88,345.51 942.75,342.00C935.22,340.54 935.50,340.66 935.50,338.97C935.50,335.77 938.61,316.03 941.00,304.00C944.65,285.72 950.44,261.66 952.47,256.31C952.99,254.96 953.14,254.89 955.14,255.20C963.52,256.50 1023.29,278.17 1054.25,291.13C1070.64,298.00 1077.26,300.82 1083.88,303.80C1087.80,305.56 1091.10,307.00 1091.22,307.00C1091.34,307.00 1094.10,308.26 1097.35,309.80C1100.59,311.33 1105.50,313.61 1108.25,314.85C1121.65,320.90 1168.52,344.94 1178.75,351.01C1180.95,352.32 1184.10,354.06 1185.75,354.89C1188.93,356.48 1209.81,368.40 1213.33,370.64C1214.48,371.36 1215.55,372.17 1215.70,372.43C1215.86,372.68 1212.90,375.38 1209.12,378.42C1199.25,386.36 1197.92,387.49 1191.25,393.53C1185.42,398.81 1174.73,410.06 1170.50,415.38C1169.35,416.82 1168.21,418.00 1167.97,418.00C1167.72,418.00 1163.21,415.84 1157.94,413.21C1142.72,405.59 1124.79,397.65 1110.61,392.24C1104.00,389.72 1103.39,389.73 1102.83,392.39C1102.68,393.14 1102.09,395.90 1101.54,398.52C1100.98,401.15 1100.28,404.98 1099.98,407.02C1099.68,409.07 1099.22,412.10 1098.96,413.75C1092.93,452.77 1091.42,497.10 1094.76,537.16C1095.71,548.59 1095.73,548.01 1094.38,547.95C1093.76,547.92 1086.95,545.80 1079.25,543.24ZM494.75,525.46C480.71,524.47 466.06,521.28 454.31,516.66C445.51,513.20 440.16,510.17 432.72,504.45C422.65,496.70 414.85,486.93 408.96,474.66C407.33,471.27 405.83,468.50 405.62,468.51C405.07,468.52 397.75,470.59 389.00,473.22C374.95,477.45 361.94,480.64 361.32,480.02C360.37,479.07 360.65,440.37 361.69,428.50C365.42,385.98 375.34,350.49 392.86,317.00C407.32,289.38 424.11,268.08 446.48,249.02C458.16,239.07 480.92,226.67 505.50,216.88C538.10,203.89 566.47,196.56 592.44,194.42C599.05,193.88 600.90,193.91 606.92,194.63C628.40,197.24 644.06,205.12 660.76,221.75C673.49,234.42 681.69,247.61 690.70,269.91C698.53,289.28 702.95,310.00 704.58,335.03C705.59,350.50 703.73,371.43 699.72,389.54C698.78,393.83 697.57,398.66 697.05,400.29C696.53,401.92 695.59,404.94 694.96,407.00C693.55,411.66 688.23,424.56 685.45,430.10C676.92,447.11 665.13,462.21 648.68,477.26C628.40,495.79 597.63,511.12 564.50,519.19C548.93,522.98 542.05,524.15 527.25,525.50C521.01,526.07 502.98,526.05 494.75,525.46ZM833.00,494.19C827.77,494.01 811.07,492.97 797.75,491.99C793.90,491.70 785.12,490.92 778.25,490.24C746.44,487.12 734.13,486.51 703.12,486.50C686.85,486.50 680.50,486.34 680.50,485.94C680.50,485.64 682.16,482.77 684.18,479.57C696.02,460.85 706.72,438.68 712.43,421.00C716.95,406.99 721.66,388.01 722.76,379.38C722.93,378.07 723.28,377.00 723.54,377.00C723.80,377.00 726.77,379.21 730.13,381.91C752.93,400.21 777.31,413.29 798.50,418.58C803.98,419.95 805.64,420.15 812.00,420.18C817.53,420.22 819.92,420.02 822.06,419.37C828.93,417.27 832.81,412.52 832.33,406.82C831.61,398.32 823.48,389.85 796.05,369.02C753.49,336.70 739.67,324.04 724.25,303.25C712.56,287.48 706.06,271.62 703.98,253.75C702.83,243.88 704.56,233.18 708.56,225.39C711.11,220.45 717.53,213.66 722.25,210.92C729.80,206.55 738.74,203.61 747.75,202.54C754.34,201.75 771.22,201.88 779.81,202.78C796.27,204.50 821.54,210.28 845.25,217.74C857.43,221.57 876.79,228.04 883.37,230.47C886.33,231.56 893.14,234.03 898.50,235.94C919.70,243.52 927.79,246.60 928.59,247.41C929.39,248.20 929.21,249.39 925.74,266.75C923.70,276.93 921.34,289.41 920.50,294.50C917.98,309.70 917.40,312.50 916.75,312.50C916.43,312.50 912.80,310.56 908.70,308.19C887.84,296.13 873.52,289.12 856.41,282.57C841.64,276.92 831.39,274.67 822.46,275.09C818.84,275.27 817.57,275.56 815.18,276.79C810.98,278.93 809.86,280.79 810.10,285.25C810.35,290.20 811.79,292.83 817.23,298.26C821.93,302.94 830.36,308.99 846.89,319.55C878.67,339.85 897.04,352.42 909.24,362.23C927.11,376.60 939.23,391.47 945.33,406.49C948.43,414.11 949.48,419.34 949.49,427.25C949.52,449.51 937.65,467.44 914.26,480.45C902.91,486.76 886.38,491.41 868.80,493.23C861.25,494.01 842.60,494.51 833.00,494.19ZM543.04,463.32C557.12,460.05 568.98,454.19 580.49,444.80C603.63,425.94 619.09,398.47 622.98,369.34C623.66,364.24 623.65,351.42 622.96,346.85C620.53,330.68 613.97,317.30 603.29,306.72C598.02,301.50 590.29,295.92 583.88,292.69C573.78,287.61 558.14,284.81 546.25,285.96C529.56,287.58 517.04,291.76 502.36,300.60C488.32,309.05 473.12,323.61 461.88,339.36C447.27,359.84 434.78,388.94 430.06,413.50C428.70,420.57 428.51,424.18 429.50,424.36C429.91,424.43 432.39,422.68 435.00,420.47C446.19,410.98 450.61,407.51 451.09,407.81C451.38,407.98 452.17,409.39 452.85,410.94C463.44,435.02 474.77,448.10 492.75,457.00C500.44,460.81 503.73,462.01 509.75,463.23C517.04,464.70 520.17,464.95 529.00,464.74C536.00,464.58 538.81,464.30 543.04,463.32ZM531.38,445.12C527.26,440.05 525.38,437.25 522.37,431.73C515.38,418.90 511.36,404.49 510.00,387.44C508.42,367.47 513.37,342.46 522.73,323.15C526.51,315.35 533.46,304.18 534.86,303.64C535.86,303.25 537.45,305.12 542.37,312.50C549.44,323.09 555.34,338.01 558.19,352.50C559.76,360.51 560.22,365.61 560.22,375.25C560.22,394.31 556.80,409.32 548.49,426.85C543.93,436.46 536.13,448.50 534.46,448.50C534.27,448.50 532.88,446.98 531.38,445.12ZM1279.25,441.56C1261.08,432.33 1241.27,423.45 1230.25,419.59C1218.69,415.54 1216.24,414.56 1216.11,413.91C1215.95,413.15 1220.93,409.27 1225.75,406.40C1235.37,400.66 1245.44,397.00 1259.75,394.05C1276.82,390.53 1297.86,390.08 1318.25,392.78C1330.66,394.43 1347.56,397.92 1347.88,398.89C1347.98,399.20 1346.72,400.13 1345.07,400.97C1337.21,404.93 1325.23,413.14 1316.00,420.88C1309.88,426.01 1301.13,435.07 1295.97,441.60C1293.74,444.43 1291.65,446.90 1291.33,447.08C1291.01,447.26 1285.58,444.78 1279.25,441.56ZM1161.75,320.23C1143.90,311.37 1126.53,303.37 1103.50,293.40C1100.03,291.89 1097.20,290.37 1097.14,289.97C1096.89,288.44 1118.41,279.05 1133.75,274.01C1155.16,266.97 1172.17,263.29 1193.00,261.19C1209.98,259.48 1241.67,260.10 1260.23,262.51C1262.17,262.76 1264.03,262.98 1264.38,262.98C1266.14,263.03 1264.43,264.30 1259.36,266.71C1239.73,276.04 1218.44,291.37 1202.98,307.31C1197.89,312.56 1190.78,320.88 1185.82,327.38C1184.51,329.09 1183.17,330.48 1182.85,330.45C1182.52,330.43 1173.03,325.83 1161.75,320.23ZM318.50,288.54C318.50,287.05 324.97,269.34 328.38,261.50C340.35,233.99 352.10,213.83 368.47,192.75C388.23,167.30 414.57,144.45 442.81,128.26C457.37,119.91 483.34,107.67 484.35,108.68C484.53,108.86 482.63,113.00 480.13,117.88C472.42,132.96 468.39,143.20 464.78,157.00C460.55,173.15 459.18,188.81 460.69,203.68C461.13,208.04 461.38,211.79 461.24,212.02C461.10,212.24 459.81,212.81 458.37,213.28C453.31,214.95 434.06,222.43 428.19,225.01C407.16,234.27 384.98,245.91 366.13,257.57C355.61,264.08 325.92,283.84 320.95,287.63C319.05,289.08 318.50,289.29 318.50,288.54ZM1020.25,258.01C1019.70,257.77 1012.95,255.18 1005.25,252.24C982.60,243.59 958.63,235.33 918.27,222.26C917.18,221.90 916.21,221.39 916.12,221.12C915.96,220.62 919.87,218.00 928.09,213.08C934.26,209.38 949.45,202.07 958.28,198.56C994.53,184.11 1030.40,178.22 1071.89,179.92C1087.14,180.55 1091.53,180.88 1103.88,182.31C1108.93,182.90 1111.00,183.33 1111.00,183.79C1111.00,184.14 1110.49,184.59 1109.88,184.78C1108.20,185.30 1094.49,192.19 1089.82,194.87C1073.18,204.38 1055.24,218.69 1042.61,232.50C1036.58,239.10 1027.99,250.14 1024.82,255.38C1022.92,258.51 1022.28,258.88 1020.25,258.01ZM859.50,201.94C815.25,186.04 781.47,180.04 736.12,180.01C728.91,180.00 723.50,179.81 723.50,179.55C723.50,178.51 736.81,167.57 746.84,160.36C760.43,150.61 776.61,140.98 790.81,134.20C805.39,127.25 827.82,119.13 843.00,115.32C870.82,108.33 896.77,105.02 923.88,105.01C932.80,105.00 938.50,105.19 938.50,105.48C938.50,105.74 937.43,106.68 936.12,107.57C919.88,118.63 900.70,137.09 889.69,152.25C878.21,168.05 871.08,182.39 866.01,199.88C865.43,201.87 864.69,203.49 864.35,203.48C864.02,203.47 861.84,202.78 859.50,201.94ZM505.79,193.07C505.50,192.60 511.22,184.30 516.69,177.25C533.23,155.94 554.67,135.11 576.00,119.66C606.79,97.35 646.48,78.77 687.28,67.57C706.50,62.30 747.00,55.30 747.00,57.26C747.00,57.49 742.99,61.63 738.09,66.46C725.68,78.70 716.63,89.44 708.97,101.00C696.05,120.51 689.06,136.58 683.51,159.50C683.28,160.46 682.61,163.95 682.02,167.25C680.37,176.57 679.96,178.46 679.55,178.72C679.34,178.85 676.83,178.51 673.96,177.98C649.48,173.41 625.04,171.45 604.90,172.45C575.31,173.91 550.70,178.85 516.01,190.29C504.89,193.96 506.13,193.62 505.79,193.07Z"/></g></defs></svg>
+
+<script>
+/* page: carousel, sign-up */
+{
+  const $ = i => document.getElementById(i);
+  const car = $('car'), figs = [...car.children], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let cur = 0;
+  $('dots').innerHTML = figs.map((f, i) => `<button aria-label="Picture ${i + 1}"></button>`).join('');
+  const dots = [...$('dots').children];
+  const go = i => { const f = figs[Math.max(0, Math.min(figs.length - 1, i))]; car.scrollTo({ left: f.offsetLeft - (car.clientWidth - f.clientWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); };
+  const mark = () => {
+    const c = car.scrollLeft + car.clientWidth / 2; let b = 1e9;
+    figs.forEach((f, i) => { const d = Math.abs(f.offsetLeft + f.clientWidth / 2 - c); if (d < b) { b = d; cur = i; } });
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === cur)); $('prev').disabled = !cur; $('next').disabled = cur === figs.length - 1;
+  };
+  car.style.position = 'relative'; car.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1); dots.forEach((d, i) => d.onclick = () => go(i));
+  car.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); go(cur + k); } });
+
+  // Newsletter: put your sign-up address here (a form endpoint that accepts POST with "email").
+  const NEWSLETTER_URL = '';
+  const mail = $('nl-mail'), out = $('nl-msg'), hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) { hot.snapshot(() => ({ mail: mail.value })); if (hot.data && hot.data.mail) mail.value = hot.data.mail; }
+  $('nl').addEventListener('submit', async e => {
+    e.preventDefault(); const v = mail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return out.textContent = 'That email looks off. Check it and try again.';
+    if (!NEWSLETTER_URL) return out.textContent = 'Sign-up opens soon.';
+    out.textContent = 'Sending...';
+    try { const r = await fetch(NEWSLETTER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v }) }); if (!r.ok) throw 0; mail.value = ''; out.textContent = "You're on the list."; }
+    catch (_) { out.textContent = 'Could not send. Try again later.'; }
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="models.js"></script>
+<script src="pitch.js"></script>
+</body>
+</html>
